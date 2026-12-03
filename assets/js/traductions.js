@@ -47,6 +47,9 @@
         // --- Magasin, jeux ---
         "En vedette": ["Featured", "Destacados", "Empfohlen", "In evidenza"],
         "Tous nos jeux": ["All our games", "Todos nuestros juegos", "Alle unsere Spiele", "Tutti i nostri giochi"],
+        "Bientôt sur Novaly": ["Coming soon to Novaly", "Próximamente en Novaly", "Bald auf Novaly", "Presto su Novaly"],
+        "Horreur": ["Horror", "Terror", "Horror", "Horror"],
+        "Aventure": ["Adventure", "Aventura", "Abenteuer", "Avventura"],
         "Nos Jeux en Ligne": ["Our online games", "Nuestros juegos en línea", "Unsere Online-Spiele", "I nostri giochi online"],
         "Jouer à l'alpha": ["Play the alpha", "Jugar a la alfa", "Alpha spielen", "Gioca all'alpha"],
         "Ajouter à la bibliothèque": ["Add to library", "Añadir a la biblioteca", "Zur Bibliothek hinzufügen", "Aggiungi alla libreria"],

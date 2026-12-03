@@ -215,6 +215,8 @@
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 25px; margin-bottom: 60px; }
         .game-card { cursor: pointer; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1); border-radius: 8px; padding-bottom: 10px; }
         .game-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 15px 30px rgba(0,0,0,0.4); }
+        .game-soon { cursor: default; }
+        .game-soon .game-price { background: transparent; color: #eccc68; border: 1px solid #ffa502; }
         .game-card:hover .tag { filter: brightness(1.2); }
         .game-cover { height: 280px; border-radius: 8px; margin-bottom: 12px; background-color: #222; position: relative; overflow: hidden; transition: 0.3s;}
         .game-card:hover .game-cover::after { content:''; position:absolute; inset:0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); opacity: 0.5; }
