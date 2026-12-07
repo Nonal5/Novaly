@@ -26,6 +26,9 @@
     <link rel="stylesheet" href="assets/css/notifications.css">
     <link rel="stylesheet" href="assets/css/boutique.css">
     <link rel="stylesheet" href="assets/css/ui.css">
+    <!-- NOEL : thème de Noël, retirer ce bloc pour revenir au style classique -->
+    <link rel="stylesheet" href="assets/css/noel.css">
+    <!-- /NOEL -->
 </head>
 <body class="site">
 
@@ -41,6 +44,10 @@
                 
                 <!-- Le nouveau bouton Télécharger ! -->
             </nav>
+        </div>
+
+        <div class="compte-rebours" id="compte-rebours" onclick="window.voirJeuxAVenir && window.voirJeuxAVenir()">
+            <span class="cr-temps"><b id="cr-j">--</b><i>j</i> <b id="cr-h">--</b><i>h</i> <b id="cr-m">--</b><i>m</i> <b id="cr-s">--</b><i>s</i></span>
         </div>
 
         <div class="header-right">   
@@ -193,7 +200,7 @@
                 </div>
             </div>
 
-            <h2 style="font-size: 18px; margin-bottom: 20px;">Tous nos jeux</h2>
+            <h2 id="store-grid-title" style="font-size: 18px; margin-bottom: 20px;">Tous nos jeux</h2>
             <div class="grid" id="store-grid">
                 <!-- Rempli par JavaScript -->
             </div>
@@ -665,8 +672,12 @@
     <script src="assets/js/chargement.js"></script>
     <script src="assets/js/notifications.js" data-icones="assets/icons/"></script>
     <script src="assets/js/traductions.js"></script>
+    <script src="assets/js/compte-a-rebours.js" defer></script>
     <script src="assets/js/index.ui.js"></script>
     <script type="module" src="assets/js/index.app.js"></script>
     <script type="module" src="assets/js/boutique.js"></script>
+    <!-- NOEL -->
+    <script src="assets/js/noel.js" defer></script>
+    <!-- /NOEL -->
 </body>
 </html>

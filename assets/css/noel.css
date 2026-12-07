@@ -1,0 +1,107 @@
+/* =====================================================================
+   NOVALY — THÈME NOËL (ajouté le 2026-12-07)
+   Couche posée PAR-DESSUS le style classique : chargée en dernier, elle
+   ne fait que redéfinir des variables et ajouter des décorations.
+   Pour revenir au style classique : retirer de chaque page les lignes
+   entourées des commentaires <!-- NOEL --> … <!-- /NOEL -->
+   (index.html, login.html, connexion-google.html, telecharger.html),
+   puis supprimer assets/css/noel.css et assets/js/noel.js.
+   Sauvegarde complète du style classique : tag git « style-classique »
+   et dossier ~/Desktop/Novaly-sauvegardes/style-classique-2026-12-07/.
+   ===================================================================== */
+
+:root {
+    /* Nuit d'hiver : noir légèrement bleuté, rouge canneberge, or doux */
+    --bg:            #0a0c10;
+    --bg-elev:       #0f1217;
+    --surface-1:     #13171d;
+    --surface-2:     #1a1f27;
+    --surface-3:     #232a34;
+
+    --accent:        #c8323f;
+    --accent-hover:  #db4552;
+    --accent-doux:   rgba(200, 50, 63, 0.16);
+    --anneau:        0 0 0 3px rgba(200, 50, 63, 0.45);
+
+    --noel-or:       #e2bf6e;
+    --noel-sapin:    #1f5a45;
+    --noel-neige:    #f3f6fa;
+}
+
+/* Fond : lueur chaude en haut à droite, halo sapin en bas à gauche */
+body.site,
+.app-wrapper {
+    background:
+        radial-gradient(1100px 560px at 88% -12%, rgba(200, 50, 63, 0.10), transparent 60%),
+        radial-gradient(900px 520px at -8% 112%, rgba(31, 90, 69, 0.16), transparent 62%),
+        var(--bg);
+}
+
+/* Guirlande lumineuse sous l'en-tête */
+.main-header { position: relative; }
+.main-header::after {
+    content: '';
+    position: absolute; left: 0; right: 0; bottom: -7px; height: 14px;
+    pointer-events: none; z-index: 2;
+    background:
+        radial-gradient(circle, #ff5a5f 0 3px, transparent 4px) 0 50% / 72px 14px repeat-x,
+        radial-gradient(circle, var(--noel-or) 0 3px, transparent 4px) 18px 50% / 72px 14px repeat-x,
+        radial-gradient(circle, #5fd3a0 0 3px, transparent 4px) 36px 50% / 72px 14px repeat-x,
+        radial-gradient(circle, #8fc3ff 0 3px, transparent 4px) 54px 50% / 72px 14px repeat-x;
+    filter: drop-shadow(0 0 4px rgba(255, 220, 150, 0.55));
+    animation: noelScintille 2.4s ease-in-out infinite alternate;
+}
+@keyframes noelScintille { from { opacity: 0.65; } to { opacity: 1; } }
+
+/* Bannière : liseré doré et voile de neige au pied */
+.hero-banner {
+    border-color: rgba(226, 191, 110, 0.35);
+    box-shadow: var(--ombre), inset 0 -120px 120px -40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(226, 191, 110, 0.08);
+    position: relative;
+}
+.hero-banner::after {
+    content: '';
+    position: absolute; left: 0; right: 0; bottom: 0; height: 38px; pointer-events: none;
+    background:
+        radial-gradient(28px 14px at 6% 100%, rgba(243, 246, 250, 0.85), transparent 70%),
+        radial-gradient(40px 16px at 22% 100%, rgba(243, 246, 250, 0.75), transparent 70%),
+        radial-gradient(34px 13px at 41% 100%, rgba(243, 246, 250, 0.8), transparent 70%),
+        radial-gradient(46px 17px at 63% 100%, rgba(243, 246, 250, 0.7), transparent 70%),
+        radial-gradient(30px 14px at 82% 100%, rgba(243, 246, 250, 0.8), transparent 70%),
+        radial-gradient(38px 15px at 97% 100%, rgba(243, 246, 250, 0.75), transparent 70%);
+    opacity: 0.55;
+}
+.btn-hero { border-color: var(--noel-or); }
+.btn-hero:hover { background: var(--noel-or); color: #1a1205; }
+
+/* Cartes : légère lueur dorée au survol */
+.game-card:hover,
+.carousel-card:hover { box-shadow: var(--ombre), 0 0 0 1px rgba(226, 191, 110, 0.35); }
+
+/* Titres de sections : petite étoile dorée */
+.view-section h2::before {
+    content: '✦'; color: var(--noel-or); margin-right: 8px; font-size: 0.8em; vertical-align: 0.1em;
+}
+
+/* Bouton principal en rouge canneberge */
+.btn-primary, .btn-accent { background: var(--accent); }
+.btn-primary:hover, .btn-accent:hover { background: var(--accent-hover); }
+
+/* Neige (canvas posé par noel.js) */
+#noel-neige {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 9999;
+}
+
+/* Pages connexion / téléchargement */
+body:not(.site) {
+    background:
+        radial-gradient(900px 500px at 85% -10%, rgba(200, 50, 63, 0.12), transparent 60%),
+        radial-gradient(800px 480px at -10% 110%, rgba(31, 90, 69, 0.18), transparent 60%),
+        #0a0c10;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .main-header::after { animation: none; }
+    #noel-neige { display: none; }
+}
