@@ -750,7 +750,7 @@ window.actualiserBibliotheque = async function() {
 
     let html = `<h2 style="font-size: 18px; margin-bottom: 20px;">Vos Jeux</h2><div class="grid">`;
 
-    for (let gameId of window.mesJeux) {
+    for (let gameId of window.mesJeux.filter(id => !JEUX_RETIRES.includes(id))) {
         // Jeux jouables directement dans Novaly (ils ne sont pas dans le catalogue Firestore)
         if (JEUX_WEB[gameId]) {
             html += carteJeuWeb(gameId);
