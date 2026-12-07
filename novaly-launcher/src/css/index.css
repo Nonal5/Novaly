@@ -478,3 +478,6 @@
     /* -50% décale exactement de la moitié de la liste (la partie dupliquée) -10px pour ajuster le gap */
     100% { transform: translateX(calc(-50% - 10px)); } 
 }
+        .game-soon { cursor: default; }
+        .game-soon .game-cover { height: auto; aspect-ratio: 3 / 4; background-size: cover !important; background-position: center !important; }
+        .game-soon .game-price { background: transparent; color: #eccc68; border: 1px solid #ffa502; }

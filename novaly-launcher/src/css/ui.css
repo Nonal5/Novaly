@@ -563,3 +563,10 @@ hr { border: 0 !important; border-top: 1px solid var(--bord) !important; }
     *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
     .is-loading::after { animation-duration: 900ms !important; }
 }
+
+/* Carrousel : badge des jeux à venir */
+.carousel-bientot {
+    display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.14); color: var(--texte); vertical-align: 2px;
+}

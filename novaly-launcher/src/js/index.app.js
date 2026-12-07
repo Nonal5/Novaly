@@ -656,6 +656,21 @@ if(onlineList) onlineList.innerHTML = onlineCount > 0 ? onlineHtml : '<p style="
             if(window.actualiserBibliotheque) window.actualiserBibliotheque();
         };
 
+// Jeux retirés du magasin (le document Firestore est gardé : les joueurs qui l'ont déjà le conservent)
+const JEUX_RETIRES = ['jestmessters'];
+
+// Les 3 jeux du studio, affichés en « Bientôt » (bannière si aucun jeu dispo, et carrousel)
+const JEUX_A_VENIR = [
+    { titre: 'In the Backroom', cover: 'assets/img/cover-in-the-backroom.jpg', description: "Perdu dans les Backrooms, seul ou entre amis. Quelque chose rôde dans les couloirs." },
+    { titre: 'Clutch', cover: 'assets/img/cover-clutch.jpg', description: "Le jeu de soirée aux cartes : Undercover, Blackjack et d'autres modes entre amis." },
+    { titre: 'ECHO', cover: 'assets/img/cover-echo.jpg', description: "Une aventure où chaque son compte." }
+];
+
+window.voirJeuxAVenir = function() {
+    const s = document.getElementById('store-soon');
+    if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
 window.chargerMagasin = async function() {
     const grid = document.getElementById('store-grid');
     const banner = document.getElementById('store-banner');
@@ -672,15 +687,31 @@ window.chargerMagasin = async function() {
             return;
         }
 
-        // 1. On stocke tous les jeux dans un tableau
+        // 1. On stocke tous les jeux dans un tableau (sauf ceux retirés du magasin)
         let allGames = [];
         querySnapshot.forEach((docSnap) => {
+            if (JEUX_RETIRES.includes(docSnap.id)) return;
             allGames.push({ id: docSnap.id, ...docSnap.data() });
         });
 
-        // 2. Gestion de la Grande Bannière (Le premier jeu)
+        // Grille « Tous nos jeux » masquée tant qu'aucun jeu n'est disponible
+        const titreGrille = document.getElementById('store-grid-title');
+        if (titreGrille) titreGrille.style.display = allGames.length ? '' : 'none';
+        grid.style.display = allGames.length ? '' : 'none';
+
+        // 2. Gestion de la Grande Bannière (le premier jeu disponible, sinon un jeu à venir)
         const featuredGame = allGames[0];
-        if (banner) {
+        if (banner && !featuredGame) {
+            const a = JEUX_A_VENIR[0];
+            banner.style.background = `linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.9)), url('${a.cover}') center/cover`;
+            banner.innerHTML = `
+                <div style="background: #ffffff; color: #000; padding: 5px 15px; border-radius: 4px; font-weight: 800; font-size: 12px; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 2px; animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;">Bientôt</div>
+                <h1 style="font-size: 56px; margin: 0 0 10px; font-weight: 800; text-shadow: 0 4px 10px rgba(0,0,0,0.5); animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;">${esc(a.titre.toUpperCase())}</h1>
+                <p style="font-size: 18px; color: #ddd; margin: 0 0 25px; max-width: 600px; animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;">${esc(a.description)}</p>
+                <button class="btn-hero" onclick="voirJeuxAVenir()">Voir les prochains jeux</button>
+            `;
+        }
+        if (banner && featuredGame) {
             banner.style.background = `linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.9)), url('${cssUrlBrut(featuredGame.coverUrl)}') center/cover`;
             banner.innerHTML = `
                 <div style="background: #ffffff; color: #000; padding: 5px 15px; border-radius: 4px; font-weight: 800; font-size: 12px; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 2px; animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;">À la une</div>
@@ -692,11 +723,14 @@ window.chargerMagasin = async function() {
 
         // 3. Gestion du Carrousel Infini (L'astuce de clonage)
         if (carousel) {
-            let carouselGames = [...allGames];
+            // Jeux disponibles puis les 3 jeux à venir (clic = section « Bientôt sur Novaly »)
+            const aVenir = JEUX_A_VENIR.map(a => ({ id: null, titre: a.titre, coverUrl: a.cover, bientot: true }));
+            const base = [...allGames, ...aVenir];
+            let carouselGames = [...base];
 
             // S'il n'y a pas assez de jeux pour remplir l'écran (ex: moins de 6), on les duplique
             while (carouselGames.length < 6) {
-                carouselGames = carouselGames.concat(allGames);
+                carouselGames = carouselGames.concat(base);
             }
 
             // Pour que l'animation infinie fonctionne, on double la liste finale (le CSS décalera de 50%)
@@ -705,8 +739,8 @@ window.chargerMagasin = async function() {
             let carouselHtml = '';
             infiniteList.forEach(g => {
                 carouselHtml += `
-                    <div class="carousel-card" style="background-image: url('${cssUrl(g.coverUrl)}');" onclick="afficherPageJeu(${jsArg(g.id)})">
-                        <div class="carousel-title">${esc(g.titre)}</div>
+                    <div class="carousel-card" style="background-image: url('${cssUrl(g.coverUrl)}');" onclick="${g.bientot ? 'voirJeuxAVenir()' : `afficherPageJeu(${jsArg(g.id)})`}">
+                        <div class="carousel-title">${esc(g.titre)}${g.bientot ? ' <span class="carousel-bientot">Bientôt</span>' : ''}</div>
                     </div>
                 `;
             });
@@ -765,7 +799,7 @@ window.actualiserBibliotheque = async function() {
 
     let html = `<h2 style="font-size: 18px; margin-bottom: 20px;">Vos Jeux</h2><div class="grid">`;
 
-    for (let gameId of window.mesJeux) {
+    for (let gameId of window.mesJeux.filter(id => !JEUX_RETIRES.includes(id))) {
         // Jeux jouables directement dans Novaly (ils ne sont pas dans le catalogue Firestore)
         if (JEUX_WEB[gameId]) {
             html += carteJeuWeb(gameId);
