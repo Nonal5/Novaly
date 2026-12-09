@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		BE41EC33A361F637CD67B24C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1ED22C9F6A1C9D79B126B53E /* PrivacyInfo.xcprivacy */; };
 		1060DF5F74DB21C1F496754E /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 99B8BE8CDB44A004494670ED /* Metal.framework */; };
 		2DCB1BF92452A8059B8C2110 /* main.mm in Sources */ = {isa = PBXBuildFile; fileRef = C402597735AB57D0D255FEC6 /* main.mm */; };
 		34A11B760310925C5C07F68C /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A66FDE89365E9ABAF3963809 /* QuartzCore.framework */; };
@@ -22,6 +23,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		1ED22C9F6A1C9D79B126B53E /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		199D142783E144F9C0710FD4 /* bindings.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bindings.h; sourceTree = "<group>"; };
 		367249DC53F58A415D0E377F /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
 		5B10191484E7374E05BAF13F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -131,6 +133,7 @@
 			isa = PBXGroup;
 			children = (
 				82B9315CA62AA757EBDB4BCC /* Info.plist */,
+				1ED22C9F6A1C9D79B126B53E /* PrivacyInfo.xcprivacy */,
 				6E2AB27C69EF5501CE7B3F0E /* novaly-launcher_iOS.entitlements */,
 			);
 			path = "novaly-launcher_iOS";
@@ -187,11 +190,11 @@
 				};
 			};
 			buildConfigurationList = 5E6D25643BEED9A8DCA26808 /* Build configuration list for PBXProject "novaly-launcher" */;
-			developmentRegion = en;
+			developmentRegion = fr;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
-				en,
+				fr,
 			);
 			mainGroup = 2B3511FD824ED95E4A9C55D2;
 			minimizedProjectReferenceProxies = 1;
@@ -211,6 +214,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				3BFF17C5F08D7FF87E07984A /* Assets.xcassets in Resources */,
+				BE41EC33A361F637CD67B24C /* PrivacyInfo.xcprivacy in Resources */,
 				8B1177E59722E23052E00596 /* LaunchScreen.storyboard in Resources */,
 				F21FF01C20F63124C2CB5AFB /* assets in Resources */,
 			);
@@ -280,7 +284,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.novaly.launcher;
 				PRODUCT_NAME = "Novaly";
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALID_ARCHS = arm64;
 			};
 			name = debug;
@@ -367,7 +371,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.novaly.launcher;
 				PRODUCT_NAME = "Novaly";
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALID_ARCHS = arm64;
 			};
 			name = release;

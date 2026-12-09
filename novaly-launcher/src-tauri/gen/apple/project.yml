@@ -1,5 +1,6 @@
 name: novaly-launcher
 options:
+  developmentLanguage: fr
   bundleIdPrefix: com.novaly.launcher
   deploymentTarget:
     iOS: 14.0
@@ -44,15 +45,16 @@ targets:
         UIRequiredDeviceCapabilities: [arm64, metal]
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
-          - UIInterfaceOrientationLandscapeLeft
-          - UIInterfaceOrientationLandscapeRight
-        UISupportedInterfaceOrientations~ipad:
-          - UIInterfaceOrientationPortrait
-          - UIInterfaceOrientationPortraitUpsideDown
-          - UIInterfaceOrientationLandscapeLeft
-          - UIInterfaceOrientationLandscapeRight
+        CFBundleDevelopmentRegion: fr
+        CFBundleURLTypes:
+          - CFBundleURLName: novaly
+            CFBundleURLSchemes: [novaly]
+        CFBundleDisplayName: Novaly
+        ITSAppUsesNonExemptEncryption: false
+        NSPhotoLibraryUsageDescription: "Novaly a besoin d'accéder à vos photos uniquement pour que vous puissiez choisir votre photo de profil."
+        NSCameraUsageDescription: "Novaly utilise l'appareil photo uniquement si vous choisissez de prendre une photo pour votre profil."
         CFBundleShortVersionString: 1.0.100
-        CFBundleVersion: "1.0.100"
+        CFBundleVersion: "1"
     entitlements:
       path: novaly-launcher_iOS/novaly-launcher_iOS.entitlements
     scheme:
@@ -62,6 +64,7 @@ targets:
     settings:
       base:
         ENABLE_BITCODE: false
+        TARGETED_DEVICE_FAMILY: "1"
         ARCHS: [arm64]
         VALID_ARCHS: arm64 
         LIBRARY_SEARCH_PATHS[arch=x86_64]: $(inherited) $(PROJECT_DIR)/Externals/x86_64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)
