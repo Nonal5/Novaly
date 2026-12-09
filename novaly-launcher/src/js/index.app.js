@@ -550,21 +550,48 @@ if(onlineList) onlineList.innerHTML = onlineCount > 0 ? onlineHtml : '<p style="
             }
         };
 
-        window.confirmDeleteAccount = async function() {
-            const email = document.getElementById('delete-email').value;
-            const password = document.getElementById('delete-password').value;
-            const msg = document.getElementById('delete-msg');
+        // Compte connecté avec Google (et non e-mail / mot de passe) : pas de mot de passe à saisir.
+        function compteSansMotDePasse() {
+            const u = auth.currentUser;
+            if (!u) return false;
+            return !u.providerData.some(p => p.providerId === 'password');
+        }
 
-            if(!email || !password) {
-                msg.innerText = "Veuillez remplir votre e-mail et mot de passe.";
-                msg.style.display = "block";
-                return;
-            }
+        window.ouvrirSuppressionCompte = function() {
+            const sansMdp = compteSansMotDePasse();
+            document.getElementById('delete-champs-mdp').style.display = sansMdp ? 'none' : 'block';
+            document.getElementById('delete-google-info').style.display = sansMdp ? 'block' : 'none';
+            document.getElementById('delete-id-titre').innerText = sansMdp ? 'Confirmez la suppression :' : 'Confirmez votre identité :';
+            document.getElementById('delete-confirm-box').style.display = 'block';
+        };
+
+        window.confirmDeleteAccount = async function() {
+            const msg = document.getElementById('delete-msg');
+            const user = auth.currentUser;
+            if (!user) return;
+            const sansMdp = compteSansMotDePasse();
 
             try {
-                const user = auth.currentUser;
-                const credential = EmailAuthProvider.credential(email, password);
-                await reauthenticateWithCredential(user, credential);
+                if (sansMdp) {
+                    // Firebase n'autorise la suppression qu'après une connexion récente (5 min).
+                    // On le vérifie AVANT d'effacer les données, pour ne pas les perdre si ça échoue.
+                    const { authTime } = await user.getIdTokenResult(true);
+                    if (Date.now() - new Date(authTime).getTime() > 4 * 60 * 1000) {
+                        msg.innerText = "Pour votre sécurité, reconnectez-vous avec Google (menu « Se déconnecter »), puis supprimez votre compte tout de suite.";
+                        msg.style.display = "block";
+                        return;
+                    }
+                } else {
+                    const email = document.getElementById('delete-email').value;
+                    const password = document.getElementById('delete-password').value;
+                    if (!email || !password) {
+                        msg.innerText = "Veuillez remplir votre e-mail et mot de passe.";
+                        msg.style.display = "block";
+                        return;
+                    }
+                    const credential = EmailAuthProvider.credential(email, password);
+                    await reauthenticateWithCredential(user, credential);
+                }
 
                 await deleteDoc(privateDocRef(user.uid));
                 await deleteDoc(doc(db, "users", user.uid));
@@ -573,14 +600,10 @@ if(onlineList) onlineList.innerHTML = onlineCount > 0 ? onlineHtml : '<p style="
                 localStorage.clear();
                 window.location.href = "index.html";
             } catch (error) {
-                msg.innerText = "Identifiants incorrects.";
+                msg.innerText = sansMdp ? "Suppression impossible : reconnectez-vous avec Google puis réessayez." : "Identifiants incorrects.";
                 msg.style.display = "block";
             }
         };
-
-
-
-
 
         window.logout = async function() {
             try {

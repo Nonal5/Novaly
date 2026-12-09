@@ -426,12 +426,15 @@
                         <div style="background: rgba(255, 71, 87, 0.1); border: 1px solid #ff4757; padding: 25px; border-radius: 8px;">
                             <h3 style="color: #ff4757; margin-top: 0;">Zone de danger</h3>
                             <p style="color: #ccc; font-size: 12px; margin-bottom: 15px;">La suppression de votre compte est définitive.</p>
-                            <button class="btn btn-danger" onclick="document.getElementById('delete-confirm-box').style.display='block'">Supprimer mon compte</button>
+                            <button class="btn btn-danger" onclick="ouvrirSuppressionCompte()">Supprimer mon compte</button>
                             
                             <div class="panel-inset bord-danger" id="delete-confirm-box" style="display: none; margin-top: 20px; padding: 20px;">
-                                <p style="font-size: 13px; color: white; margin-top: 0; margin-bottom: 15px; font-weight: bold;">Confirmez votre identité :</p>
+                                <p id="delete-id-titre" style="font-size: 13px; color: white; margin-top: 0; margin-bottom: 15px; font-weight: bold;">Confirmez votre identité :</p>
+                                <div id="delete-champs-mdp">
                                 <input type="email" id="delete-email" placeholder="Adresse e-mail" style="width: 100%; margin-bottom: 10px; padding: 12px;">
                                 <input type="password" id="delete-password" placeholder="Mot de passe" style="width: 100%; margin-bottom: 15px; padding: 12px;">
+                                </div>
+                                <p id="delete-google-info" style="display: none; font-size: 12px; color: #ccc; margin: 0 0 15px;">Votre compte est connecté avec Google. Pour supprimer votre compte, vous devez vous être connecté il y a moins de 5 minutes. Sinon, déconnectez-vous, reconnectez-vous avec Google, puis revenez ici.</p>
                                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                                     <button class="btn btn-ghost" style="flex-grow: 1;" onclick="document.getElementById('delete-confirm-box').style.display='none'">Annuler</button>
                                     <button class="btn btn-danger" style="flex-grow: 2;" onclick="confirmDeleteAccount()">Confirmer la suppression</button>
