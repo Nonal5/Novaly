@@ -338,6 +338,7 @@ function proposerRedemarrage(version) {
 }
 
 async function verifierMiseAJourSilencieuse() {
+    if (window.NOVALY_MOBILE) return;
     try {
         const { check } = window.__TAURI__.updater;
         const update = await check();
@@ -351,6 +352,7 @@ async function verifierMiseAJourSilencieuse() {
 }
 
 async function verifierMiseAJourManuelle() {
+    if (window.NOVALY_MOBILE) return;
     try {
         const { check } = window.__TAURI__.updater;
         const update = await check();
@@ -379,6 +381,7 @@ document.getElementById("btn-verifier-maj").addEventListener("click", verifierMi
         });
 
         // ================= CONTRÔLES DE LA FENÊTRE ET VERSION =================
+        if (!window.NOVALY_MOBILE) {
         const appWindow = window.__TAURI__.window.getCurrentWindow();
 
         document.getElementById('titlebar-minimize').addEventListener('click', () => {
@@ -392,6 +395,7 @@ document.getElementById("btn-verifier-maj").addEventListener("click", verifierMi
         document.getElementById('titlebar-close').addEventListener('click', () => {
             appWindow.close();
         });
+        }
 
         // Affichage dynamique de la version corrigé
         window.addEventListener('DOMContentLoaded', async () => {

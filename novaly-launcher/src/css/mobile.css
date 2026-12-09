@@ -1,0 +1,107 @@
+/* ==================================================================
+   MODE MOBILE (iOS / Android) : application compagnon.
+   Chargé en dernier. Tout est limité à html.is-mobile : le bureau n'est pas touché.
+   Pas d'achat, de cadeau ni de recharge (facturation Apple / Google) ; pas de jeux installables.
+   ================================================================== */
+
+html.is-mobile, html.is-mobile body { background: #121212 !important; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+html.is-mobile body { -webkit-tap-highlight-color: transparent; }
+html.is-mobile .app-wrapper { border-radius: 0; border: 0; padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+
+/* Barre de titre et boutons de fenêtre : inutiles */
+html.is-mobile .custom-titlebar { display: none !important; }
+
+/* Contenu masqué : mises à jour, téléchargements, panier, portefeuille, cadeaux, paiement */
+html.is-mobile #btn-verifier-maj,
+html.is-mobile #download-manager-container,
+html.is-mobile .btn-panier,
+html.is-mobile .compteur-panier,
+html.is-mobile #view-cart,
+html.is-mobile #tab-btn-payment,
+html.is-mobile #tab-payment,
+html.is-mobile #wallet-balance,
+html.is-mobile .carte-prix,
+html.is-mobile .promo-bandeau,
+html.is-mobile .promo-badge,
+html.is-mobile .game-price,
+html.is-mobile #detail-boutique .btn-boutique:not(#btn-souhait),
+html.is-mobile [onclick*="rechargerPortefeuille"],
+html.is-mobile [onclick*="ajouterAuPanier"],
+html.is-mobile [onclick*="payerPanier"],
+html.is-mobile [onclick*="acheterJeu"],
+html.is-mobile [onclick*="acheterAvec"],
+html.is-mobile [onclick*="offrirJeu"],
+html.is-mobile [onclick*="envoyerCadeau"],
+html.is-mobile [onclick*="ajouterCarte"],
+html.is-mobile [onclick*="allerAuPortefeuille"],
+html.is-mobile [onclick*="'#panier'"],
+html.is-mobile [onclick*="'payment'"],
+html.is-mobile [onclick*="telechargerJeu"],
+html.is-mobile [onclick*="lancerJeuInstalle"],
+html.is-mobile [onclick*="desinstallerJeu"],
+html.is-mobile [onclick*="ouvrirParametres"] { display: none !important; }
+
+/* Mention « Disponible sur PC et Mac » à la place d'Installer / Jouer */
+.note-pc-mac {
+    display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; box-sizing: border-box;
+    padding: 14px 16px; border-radius: 10px; border: 1px solid #3a3a3a; background: rgba(255,255,255,0.06);
+    color: #ddd; font-size: 14px; font-weight: 700; text-align: center;
+}
+
+/* ---------- En-tête (encoche / îlot dynamique) ---------- */
+html.is-mobile .main-header {
+    padding: calc(env(safe-area-inset-top) + 10px) 14px 10px; min-height: 0; gap: 8px;
+    position: sticky; top: 0;
+}
+html.is-mobile .logo-img { height: 30px; min-width: 0; margin-right: 12px; }
+html.is-mobile .menu-toggle { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0 0 0 auto; }
+html.is-mobile .header-right { flex-wrap: wrap; height: auto; margin-left: 0; width: 100%; gap: 8px; }
+html.is-mobile .search-bar, html.is-mobile .search-bar:focus { width: 100%; box-sizing: border-box; font-size: 16px; padding: 10px 14px; }
+html.is-mobile .nav-item { min-height: 44px; }
+html.is-mobile .user-dropdown, html.is-mobile .lang-dropdown { max-width: calc(100vw - 24px); }
+html.is-mobile #friends-dropdown { width: calc(100vw - 24px) !important; }
+
+/* Champs : 16px minimum pour éviter le zoom automatique d'iOS */
+html.is-mobile input, html.is-mobile textarea, html.is-mobile select { font-size: 16px; }
+html.is-mobile .btn { min-height: 44px; }
+
+/* ---------- Vues ---------- */
+html.is-mobile .content {
+    padding: 14px 14px calc(env(safe-area-inset-bottom) + 24px); -webkit-overflow-scrolling: touch;
+}
+html.is-mobile .hero-banner { min-height: 200px; padding: 18px; border-radius: 14px; }
+html.is-mobile .hero-banner h1 { font-size: 26px; }
+html.is-mobile .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 32px; }
+html.is-mobile .game-card { min-width: 0; }
+html.is-mobile .game-card:hover { transform: none; box-shadow: none; }
+html.is-mobile .game-cover { height: 150px; }
+html.is-mobile .carousel-card { width: 200px; }
+
+/* Page d'un jeu */
+html.is-mobile .detail-hero { min-height: 260px; padding: 16px; border-radius: 14px; }
+html.is-mobile .detail-infos h1 { font-size: 24px; }
+html.is-mobile .detail-hero .btn-bloc { margin-top: 10px; }
+html.is-mobile .media-captures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.is-mobile .visionneuse-image { max-width: calc(100vw - 24px); max-height: calc(100vh - 160px); }
+html.is-mobile .visionneuse-prec { left: 8px; }
+html.is-mobile .visionneuse-suiv { right: 8px; }
+html.is-mobile .visionneuse-fermer { top: calc(env(safe-area-inset-top) + 12px); right: 12px; }
+
+/* Bibliothèque / souhaits */
+html.is-mobile .ligne-boutique { gap: 10px; }
+html.is-mobile .ligne-cover { width: 96px; height: 54px; }
+
+/* Compte */
+html.is-mobile .profile-tab-content { padding: 16px; }
+html.is-mobile .profile-sidebar { -webkit-overflow-scrolling: touch; }
+html.is-mobile .profile-tab { min-height: 40px; display: flex; align-items: center; }
+
+/* Fenêtres et notifications */
+html.is-mobile .fenetre-boite { max-width: calc(100vw - 24px); box-sizing: border-box; }
+html.is-mobile #notif-conteneur { --notif-top: calc(env(safe-area-inset-top) + 8px); max-width: calc(100vw - 16px); }
+
+/* ---------- Connexion ---------- */
+html.is-mobile .login-fond { align-items: flex-start; overflow-y: auto; padding: calc(env(safe-area-inset-top) + 24px) 16px calc(env(safe-area-inset-bottom) + 24px); box-sizing: border-box; }
+html.is-mobile .login-box { padding: 28px 20px; margin: auto; max-width: 420px; }
+html.is-mobile .login-box .logo { max-width: 70%; height: auto; }
+html.is-mobile .form-group input { font-size: 16px; }

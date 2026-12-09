@@ -1,3 +1,4 @@
+#[cfg(desktop)]
 use tauri::Manager;
 
 mod sauvegardes;
@@ -6,6 +7,7 @@ use tauri_plugin_deep_link::DeepLinkExt;
 
 /// Lance un jeu installé (utilisé sous Linux, où il n'y a pas d'équivalent à `open` / l'ouverture par défaut).
 /// Le fichier doit exister ; on lui (re)donne le droit d'exécution, souvent perdu à la décompression.
+#[cfg(desktop)]
 #[tauri::command]
 fn lancer_jeu(chemin: String) -> Result<(), String> {
     let executable = std::path::Path::new(&chemin);
@@ -31,25 +33,31 @@ fn lancer_jeu(chemin: String) -> Result<(), String> {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
-        // Doit être le premier plugin : si Novaly est déjà ouvert, on remet sa fenêtre au premier plan
-        // (et le lien novaly:// reçu est transmis au plugin deep-link)
-        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
-            if let Some(fenetre) = app.get_webview_window("main") {
-                let _ = fenetre.unminimize();
-                let _ = fenetre.set_focus();
-            }
-        }))
+    let builder = tauri::Builder::default();
+    // Doit être le premier plugin : si Novaly est déjà ouvert, on remet sa fenêtre au premier plan
+    // (et le lien novaly:// reçu est transmis au plugin deep-link). Bureau uniquement.
+    #[cfg(desktop)]
+    let builder = builder.plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+        if let Some(fenetre) = app.get_webview_window("main") {
+            let _ = fenetre.unminimize();
+            let _ = fenetre.set_focus();
+        }
+    }));
+    // Plugins réservés au bureau (jeux, mises à jour, redémarrage)
+    #[cfg(desktop)]
+    let builder = builder
+        .plugin(tauri_plugin_shell::init())
+        .plugin(tauri_plugin_process::init())
+        .plugin(tauri_plugin_updater::Builder::new().build());
+    builder
         // Les liens "novaly://" (site web, retour après paiement)
         .plugin(tauri_plugin_deep_link::init())
         .plugin(tauri_plugin_os::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
-        .plugin(tauri_plugin_shell::init())
         .plugin(tauri_plugin_fs::init())
-        .plugin(tauri_plugin_process::init())
-        .plugin(tauri_plugin_updater::Builder::new().build())
         .invoke_handler(tauri::generate_handler![
+            #[cfg(desktop)]
             lancer_jeu,
             sauvegardes::sauvegarde_infos,
             sauvegardes::sauvegarde_envoyer,

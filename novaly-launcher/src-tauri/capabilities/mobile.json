@@ -1,0 +1,19 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "mobile",
+  "description": "Application compagnon iOS / Android : pas de jeux, de mises \u00e0 jour ni de shell",
+  "windows": [
+    "main"
+  ],
+  "platforms": [
+    "iOS",
+    "android"
+  ],
+  "permissions": [
+    "core:default",
+    "opener:default",
+    "os:default",
+    "dialog:default",
+    "deep-link:default"
+  ]
+}

@@ -1,0 +1,462 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1060DF5F74DB21C1F496754E /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 99B8BE8CDB44A004494670ED /* Metal.framework */; };
+		2DCB1BF92452A8059B8C2110 /* main.mm in Sources */ = {isa = PBXBuildFile; fileRef = C402597735AB57D0D255FEC6 /* main.mm */; };
+		34A11B760310925C5C07F68C /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A66FDE89365E9ABAF3963809 /* QuartzCore.framework */; };
+		36EC1A27863CE36E3970E216 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 367249DC53F58A415D0E377F /* Security.framework */; };
+		3BFF17C5F08D7FF87E07984A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5B10191484E7374E05BAF13F /* Assets.xcassets */; };
+		3DDF35F92EF462E5309C98CA /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ECE23FD0E62B00D6D456A356 /* CoreGraphics.framework */; };
+		536DD591CB4BD5755F40961A /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BED2EB6C7A4EE9F5DF42BE93 /* UIKit.framework */; };
+		8B1177E59722E23052E00596 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = B412D83F32B9E20BB040BB7F /* LaunchScreen.storyboard */; };
+		8C1EE3C874C13171412E9AA4 /* libapp.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D324D0960BA8C006559B37DA /* libapp.a */; };
+		9906B2FEF87D506A72290A2C /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FBD8C94BD3739DF0B5D18EE2 /* WebKit.framework */; };
+		A07B93F98ECD3BE2FA9A95E4 /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DF84302E9C21F8B47EC24189 /* MetalKit.framework */; };
+		F21FF01C20F63124C2CB5AFB /* assets in Resources */ = {isa = PBXBuildFile; fileRef = 6DFC3F0D0E816484CA71BEFB /* assets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		199D142783E144F9C0710FD4 /* bindings.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bindings.h; sourceTree = "<group>"; };
+		367249DC53F58A415D0E377F /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		5B10191484E7374E05BAF13F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6DFC3F0D0E816484CA71BEFB /* assets */ = {isa = PBXFileReference; lastKnownFileType = folder; path = assets; sourceTree = SOURCE_ROOT; };
+		6E2AB27C69EF5501CE7B3F0E /* novaly-launcher_iOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "novaly-launcher_iOS.entitlements"; sourceTree = "<group>"; };
+		7BB615415FE799A8C1165082 /* novaly-launcher_iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "novaly-launcher_iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		7BCE4F60E401907E3DA44DDE /* lib.rs */ = {isa = PBXFileReference; path = lib.rs; sourceTree = "<group>"; };
+		82B9315CA62AA757EBDB4BCC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8BFFE2CEEF5597DB15B93998 /* main.rs */ = {isa = PBXFileReference; path = main.rs; sourceTree = "<group>"; };
+		992F0BDA186BA1B56AB2F709 /* sauvegardes.rs */ = {isa = PBXFileReference; path = sauvegardes.rs; sourceTree = "<group>"; };
+		99B8BE8CDB44A004494670ED /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = System/Library/Frameworks/Metal.framework; sourceTree = SDKROOT; };
+		A66FDE89365E9ABAF3963809 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		B412D83F32B9E20BB040BB7F /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		BED2EB6C7A4EE9F5DF42BE93 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		C402597735AB57D0D255FEC6 /* main.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = main.mm; sourceTree = "<group>"; };
+		D324D0960BA8C006559B37DA /* libapp.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libapp.a; sourceTree = "<group>"; };
+		DF84302E9C21F8B47EC24189 /* MetalKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MetalKit.framework; path = System/Library/Frameworks/MetalKit.framework; sourceTree = SDKROOT; };
+		ECE23FD0E62B00D6D456A356 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		FBD8C94BD3739DF0B5D18EE2 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		40B726E0B629A31C0D9A6C80 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8C1EE3C874C13171412E9AA4 /* libapp.a in Frameworks */,
+				3DDF35F92EF462E5309C98CA /* CoreGraphics.framework in Frameworks */,
+				1060DF5F74DB21C1F496754E /* Metal.framework in Frameworks */,
+				A07B93F98ECD3BE2FA9A95E4 /* MetalKit.framework in Frameworks */,
+				34A11B760310925C5C07F68C /* QuartzCore.framework in Frameworks */,
+				36EC1A27863CE36E3970E216 /* Security.framework in Frameworks */,
+				536DD591CB4BD5755F40961A /* UIKit.framework in Frameworks */,
+				9906B2FEF87D506A72290A2C /* WebKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2B3511FD824ED95E4A9C55D2 = {
+			isa = PBXGroup;
+			children = (
+				6DFC3F0D0E816484CA71BEFB /* assets */,
+				5B10191484E7374E05BAF13F /* Assets.xcassets */,
+				B412D83F32B9E20BB040BB7F /* LaunchScreen.storyboard */,
+				787527CBC92E3A1C3D84DCA8 /* Externals */,
+				C56A802D3EB325B7DBEEACF6 /* novaly-launcher_iOS */,
+				C896C9B5780F6DCEFB77AA19 /* Sources */,
+				86F950EABB726083AD17C6F7 /* src */,
+				85A607090DBA896DEFF62B99 /* Frameworks */,
+				D155E05715B9C4F8715CEA38 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4EEB0C3097F447769C18A158 /* novaly-launcher */ = {
+			isa = PBXGroup;
+			children = (
+				C402597735AB57D0D255FEC6 /* main.mm */,
+				9E38ACA8D7CDEF062A5DED58 /* bindings */,
+			);
+			path = "novaly-launcher";
+			sourceTree = "<group>";
+		};
+		787527CBC92E3A1C3D84DCA8 /* Externals */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Externals;
+			sourceTree = "<group>";
+		};
+		85A607090DBA896DEFF62B99 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				ECE23FD0E62B00D6D456A356 /* CoreGraphics.framework */,
+				D324D0960BA8C006559B37DA /* libapp.a */,
+				99B8BE8CDB44A004494670ED /* Metal.framework */,
+				DF84302E9C21F8B47EC24189 /* MetalKit.framework */,
+				A66FDE89365E9ABAF3963809 /* QuartzCore.framework */,
+				367249DC53F58A415D0E377F /* Security.framework */,
+				BED2EB6C7A4EE9F5DF42BE93 /* UIKit.framework */,
+				FBD8C94BD3739DF0B5D18EE2 /* WebKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		86F950EABB726083AD17C6F7 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				7BCE4F60E401907E3DA44DDE /* lib.rs */,
+				8BFFE2CEEF5597DB15B93998 /* main.rs */,
+				992F0BDA186BA1B56AB2F709 /* sauvegardes.rs */,
+			);
+			name = src;
+			path = ../../src;
+			sourceTree = "<group>";
+		};
+		9E38ACA8D7CDEF062A5DED58 /* bindings */ = {
+			isa = PBXGroup;
+			children = (
+				199D142783E144F9C0710FD4 /* bindings.h */,
+			);
+			path = bindings;
+			sourceTree = "<group>";
+		};
+		C56A802D3EB325B7DBEEACF6 /* novaly-launcher_iOS */ = {
+			isa = PBXGroup;
+			children = (
+				82B9315CA62AA757EBDB4BCC /* Info.plist */,
+				6E2AB27C69EF5501CE7B3F0E /* novaly-launcher_iOS.entitlements */,
+			);
+			path = "novaly-launcher_iOS";
+			sourceTree = "<group>";
+		};
+		C896C9B5780F6DCEFB77AA19 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				4EEB0C3097F447769C18A158 /* novaly-launcher */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		D155E05715B9C4F8715CEA38 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7BB615415FE799A8C1165082 /* novaly-launcher_iOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		271D9C15684425EB47DC1B1A /* novaly-launcher_iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BB3489453215B62995934CE4 /* Build configuration list for PBXNativeTarget "novaly-launcher_iOS" */;
+			buildPhases = (
+				26C5E49A9F870682CC48EDF6 /* Build Rust Code */,
+				A265348629B23B69F784DA48 /* Sources */,
+				1213336B81546FC9E5767A97 /* Resources */,
+				40B726E0B629A31C0D9A6C80 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "novaly-launcher_iOS";
+			packageProductDependencies = (
+			);
+			productName = "novaly-launcher_iOS";
+			productReference = 7BB615415FE799A8C1165082 /* novaly-launcher_iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		334FE62852A7569A1C51EDF5 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 5E6D25643BEED9A8DCA26808 /* Build configuration list for PBXProject "novaly-launcher" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2B3511FD824ED95E4A9C55D2;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D155E05715B9C4F8715CEA38 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				271D9C15684425EB47DC1B1A /* novaly-launcher_iOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1213336B81546FC9E5767A97 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3BFF17C5F08D7FF87E07984A /* Assets.xcassets in Resources */,
+				8B1177E59722E23052E00596 /* LaunchScreen.storyboard in Resources */,
+				F21FF01C20F63124C2CB5AFB /* assets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		26C5E49A9F870682CC48EDF6 /* Build Rust Code */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build Rust Code";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/Externals/x86_64/${CONFIGURATION}/libapp.a",
+				"$(SRCROOT)/Externals/arm64/${CONFIGURATION}/libapp.a",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "npm run -- tauri ios xcode-script -v --platform ${PLATFORM_DISPLAY_NAME:?} --sdk-root ${SDKROOT:?} --framework-search-paths \"${FRAMEWORK_SEARCH_PATHS:?}\" --header-search-paths \"${HEADER_SEARCH_PATHS:?}\" --gcc-preprocessor-definitions \"${GCC_PREPROCESSOR_DEFINITIONS:-}\" --configuration ${CONFIGURATION:?} ${FORCE_COLOR} ${ARCHS:?}";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A265348629B23B69F784DA48 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2DCB1BF92452A8059B8C2110 /* main.mm in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		20D3771D49053497E310B0C6 /* debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ARCHS = (
+					arm64,
+				);
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "novaly-launcher_iOS/novaly-launcher_iOS.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_BITCODE = NO;
+				"EXCLUDED_ARCHS[sdk=iphoneos*]" = x86_64;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\".\"",
+				);
+				INFOPLIST_FILE = "novaly-launcher_iOS/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"LIBRARY_SEARCH_PATHS[arch=arm64]" = "$(inherited) $(PROJECT_DIR)/Externals/arm64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)";
+				"LIBRARY_SEARCH_PATHS[arch=x86_64]" = "$(inherited) $(PROJECT_DIR)/Externals/x86_64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.novaly.launcher;
+				PRODUCT_NAME = "Novaly";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALID_ARCHS = arm64;
+			};
+			name = debug;
+		};
+		6FD0D622A09CFA691BF116FF /* release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = release;
+		};
+		73137B32E0D4C280937A2947 /* release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ARCHS = (
+					arm64,
+				);
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "novaly-launcher_iOS/novaly-launcher_iOS.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_BITCODE = NO;
+				"EXCLUDED_ARCHS[sdk=iphoneos*]" = x86_64;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\".\"",
+				);
+				INFOPLIST_FILE = "novaly-launcher_iOS/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"LIBRARY_SEARCH_PATHS[arch=arm64]" = "$(inherited) $(PROJECT_DIR)/Externals/arm64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)";
+				"LIBRARY_SEARCH_PATHS[arch=x86_64]" = "$(inherited) $(PROJECT_DIR)/Externals/x86_64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.novaly.launcher;
+				PRODUCT_NAME = "Novaly";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALID_ARCHS = arm64;
+			};
+			name = release;
+		};
+		E03008455660784AC78F1E41 /* debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5E6D25643BEED9A8DCA26808 /* Build configuration list for PBXProject "novaly-launcher" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E03008455660784AC78F1E41 /* debug */,
+				6FD0D622A09CFA691BF116FF /* release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = debug;
+		};
+		BB3489453215B62995934CE4 /* Build configuration list for PBXNativeTarget "novaly-launcher_iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				20D3771D49053497E310B0C6 /* debug */,
+				73137B32E0D4C280937A2947 /* release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 334FE62852A7569A1C51EDF5 /* Project object */;
+}

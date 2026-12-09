@@ -432,13 +432,14 @@ window.finalizeGoogleLogin = async function() {
                 regSec.style.display = "block";
             }
         };
-        if (window.__TAURI__) {
+        if (window.__TAURI__ && !window.NOVALY_MOBILE) {
             const appWindow = window.__TAURI__.window.getCurrentWindow();
             document.getElementById('titlebar-minimize').addEventListener('click', () => appWindow.minimize());
             document.getElementById('titlebar-maximize').addEventListener('click', () => appWindow.toggleMaximize());
             document.getElementById('titlebar-close').addEventListener('click', () => appWindow.close());
         }
                         // ================= CONTRÔLES DE LA FENÊTRE =================
+        if (!window.NOVALY_MOBILE) {
         const appWindow = window.__TAURI__.window.getCurrentWindow();
 
         document.getElementById('titlebar-minimize').addEventListener('click', () => {
@@ -452,3 +453,4 @@ window.finalizeGoogleLogin = async function() {
         document.getElementById('titlebar-close').addEventListener('click', () => {
             appWindow.close();
         });
+        }

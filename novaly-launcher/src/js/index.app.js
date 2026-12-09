@@ -812,7 +812,7 @@ window.actualiserBibliotheque = async function() {
                 const savedPath = localStorage.getItem('install_path_' + gameId);
 
                 // Détermine l'action rapide en fonction du stockage local
-                let actionBtn = savedPath 
+                let actionBtn = window.NOVALY_MOBILE ? NOTE_PC_MAC : savedPath 
                     ? `<button class="btn btn-success btn-bloc" style="margin-top: 10px;" onclick="event.stopPropagation(); window.afficherPageJeu(${jsArg(gameId)})">► Jouer</button>`
                     : `<button class="btn btn-accent btn-bloc" style="margin-top: 10px;" onclick="event.stopPropagation(); telechargerJeu(${jsArg(gameId)})">Télécharger</button>`;
 
@@ -983,6 +983,7 @@ window.actualiserBibliotheque = async function() {
         });
 
 window.acheterJeu = async function(gameId) {
+    if (window.NOVALY_MOBILE) return; // achats : PC et Mac uniquement
     const user = auth.currentUser;
     if (!user) {
         notifier("Veuillez vous connecter pour acheter ce jeu.", { type: 'erreur' });
@@ -1435,6 +1436,8 @@ async function systemeJoueur() {
 }
 const NOMS_SYSTEMES = { mac: 'macOS', win: 'Windows', linux: 'Linux' };
 
+const NOTE_PC_MAC = `<div class="note-pc-mac">🖥️ Disponible sur PC et Mac</div>`;
+
 // --- 1. FONCTION AFFICHER PAGE JEU (Gère OS + Version) ---
 window.afficherPageJeu = async function(gameId) {
     navigateTo('#jeu', 'game-detail');
@@ -1453,7 +1456,10 @@ window.afficherPageJeu = async function(gameId) {
 
         const possede = window.mesJeux && window.mesJeux.includes(gameId);
 
-        if (!possede) {
+        if (window.NOVALY_MOBILE) {
+            // Application compagnon : ni achat, ni installation, ni lancement
+            zoneAction.innerHTML = NOTE_PC_MAC;
+        } else if (!possede) {
             zoneAction.innerHTML = `<button class="btn btn-primary btn-bloc btn-lg" onclick="acheterJeu(${jsArg(gameId)})">${libelleBoutonAchat(gameData)}</button>`;
         } else {
             const { exists } = window.__TAURI__.fs;
@@ -1517,6 +1523,7 @@ window.afficherPageJeu = async function(gameId) {
 window.activeDownloads = {};
 
 window.telechargerJeu = async function(gameId) {
+    if (window.NOVALY_MOBILE) return;
     if (window.activeDownloads[gameId]) {
         notifier("Ce jeu est déjà en cours de téléchargement !", { type: 'erreur' });
         return;
@@ -1740,6 +1747,7 @@ window.sauvegardesEnCours = {};
 
 // On ajoute gameId et gameTitle dans les paramètres pour que le compteur sache quoi traquer !
 window.lancerJeuInstalle = async function(cheminExec, gameId, gameTitle) {
+    if (window.NOVALY_MOBILE) return;
     // 1. On lance le chrono et on met à jour le statut Firebase
     window.demarrerSessionJeu(gameId, gameTitle);
 

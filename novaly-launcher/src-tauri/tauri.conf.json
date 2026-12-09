@@ -29,7 +29,15 @@
         "schemes": [
           "novaly"
         ]
-      }
+      },
+      "mobile": [
+        {
+          "scheme": [
+            "novaly"
+          ],
+          "appLink": false
+        }
+      ]
     },
     "updater": {
       "dialog": false,

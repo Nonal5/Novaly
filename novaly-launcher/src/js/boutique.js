@@ -612,3 +612,12 @@ majCompteurPanier();
 
 // La vue a pu être ouverte avant le chargement de ce module (lien direct #panier, etc.).
 ({ wishlist: window.afficherSouhaits, cart: window.afficherPanier, community: window.afficherCommunaute })[window.currentViewId]?.();
+
+// Application mobile (iOS / Android) : aucun achat, cadeau ni rechargement (facturation Apple / Google).
+if (window.NOVALY_MOBILE) {
+    const nonDispo = () => note("Disponible sur PC et Mac.");
+    ['payerPanier', 'acheterAvec', 'offrirJeu', 'envoyerCadeau', 'rechargerPortefeuille', 'choisirPaiement', 'ajouterAuPanier', 'ajouterCarte']
+        .forEach(n => { window[n] = nonDispo; });
+    window.libelleAchat = () => "Disponible sur PC et Mac";
+    window.prixCarte = () => '';
+}
