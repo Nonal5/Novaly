@@ -1,51 +1,51 @@
 {
-  "version": "1.0.99",
-  "notes": "maj",
-  "pub_date": "2026-10-09T12:30:23.134Z",
+  "version": "1.0.100",
+  "notes": "Nouveaux jeux à venir : In the Backroom, Clutch et ECHO",
+  "pub_date": "2026-12-07T17:23:28.283Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQU83Wk5oNUVkNlM0SFc1aXhUVVZtWHM0OFJaQkdTNVQ4V3hoTHhrVnpDR29qYXE4UXZzUnlzdVhPNmRrcE9VUllwSnNkWGkzNG9Ic09CemRHZ1dNc0FzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkxNTQ3ODE4CWZpbGU6Tm92YWx5LmFwcC50YXIuZ3oKVjVZUDRVOE1hUnAyRG9UcC9Ma2hCWUcyb3FHVGg4TFFoeXVqYWkzbHhXSmhRWVp2UHlXYkFzY3BpanJLMVdnNUFEcHpCNWdnTU9QOEVZMllBcktYQnc9PQo=",
-      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.99/Novaly_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQUx2VkxGb2Y1cFVpYVZqTERyeERGcHZsWUVaVElSYlhPVnA4cm1BZkxEK3NvVnhqRTVNK1h6eGN6THdOZmxYNDhtZWZvNGZkdEQwZ0NWUXlTWFpveWdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjYyNDQzCWZpbGU6Tm92YWx5LmFwcC50YXIuZ3oKamptYVZ3azRuNEZTUUZkS1FINmJMb3pSWTU0bHRYU1BaU3k2eTVCVVV4K0pGRk9VRTVkZW1ITGpHZHMvTU1RSVYyb2l6VHFDbEtWa1dqOUVFMUt5Q0E9PQo=",
+      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.100/Novaly_aarch64.app.tar.gz"
     },
     "darwin-aarch64-app": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQU83Wk5oNUVkNlM0SFc1aXhUVVZtWHM0OFJaQkdTNVQ4V3hoTHhrVnpDR29qYXE4UXZzUnlzdVhPNmRrcE9VUllwSnNkWGkzNG9Ic09CemRHZ1dNc0FzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkxNTQ3ODE4CWZpbGU6Tm92YWx5LmFwcC50YXIuZ3oKVjVZUDRVOE1hUnAyRG9UcC9Ma2hCWUcyb3FHVGg4TFFoeXVqYWkzbHhXSmhRWVp2UHlXYkFzY3BpanJLMVdnNUFEcHpCNWdnTU9QOEVZMllBcktYQnc9PQo=",
-      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.99/Novaly_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQUx2VkxGb2Y1cFVpYVZqTERyeERGcHZsWUVaVElSYlhPVnA4cm1BZkxEK3NvVnhqRTVNK1h6eGN6THdOZmxYNDhtZWZvNGZkdEQwZ0NWUXlTWFpveWdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjYyNDQzCWZpbGU6Tm92YWx5LmFwcC50YXIuZ3oKamptYVZ3azRuNEZTUUZkS1FINmJMb3pSWTU0bHRYU1BaU3k2eTVCVVV4K0pGRk9VRTVkZW1ITGpHZHMvTU1RSVYyb2l6VHFDbEtWa1dqOUVFMUt5Q0E9PQo=",
+      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.100/Novaly_aarch64.app.tar.gz"
     },
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQUtkT1R4NDUwQ1ZKOWM3Z0J4WUVJQmE4RlpLMzU1TGRKK2lwUVlxeXJIQjc1OUtneVVBZFE5TWkxTERjc3cyWjNQUFUvTlBNS1VJMnJyczhidzNLRXdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkxNTQ4MTY1CWZpbGU6Tm92YWx5LmFwcC50YXIuZ3oKYXc0SkRzZEk0UjM2Z3dJWm1OK0NLdTF6MXd1SHYrODk4a2FMSWxkVmQ1RTB3QmZ6RzZCYjc1ZDNnaXlOaXpCcWJSOFYxdGo2bUoxYnpYRmgxK1ViQnc9PQo=",
-      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.99/Novaly_x64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQUxsSFlHcWJib3BwaE1UMWZKQzU3RDRhWjdpQTJXUVFWc1oyaDRWbC82eTdkM1lBSDYyUTNKbFR5ZTVnOFFVazI4TmxocU5Da04yaWVOM3ZqMHp0Y3cwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjYzMzk2CWZpbGU6Tm92YWx5LmFwcC50YXIuZ3oKdk96cldrZ3VERnhUNUZzbk5nM2pWNjl6Z1h6UDg2YkkrOEdMamRQVFBBb0NEZkhOd0s2UG44TXRFY0x6QXp3MS8zWjFWNDgweFlFcnVVOWl0MlJzQ1E9PQo=",
+      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.100/Novaly_x64.app.tar.gz"
     },
     "darwin-x86_64-app": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQUtkT1R4NDUwQ1ZKOWM3Z0J4WUVJQmE4RlpLMzU1TGRKK2lwUVlxeXJIQjc1OUtneVVBZFE5TWkxTERjc3cyWjNQUFUvTlBNS1VJMnJyczhidzNLRXdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkxNTQ4MTY1CWZpbGU6Tm92YWx5LmFwcC50YXIuZ3oKYXc0SkRzZEk0UjM2Z3dJWm1OK0NLdTF6MXd1SHYrODk4a2FMSWxkVmQ1RTB3QmZ6RzZCYjc1ZDNnaXlOaXpCcWJSOFYxdGo2bUoxYnpYRmgxK1ViQnc9PQo=",
-      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.99/Novaly_x64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQUxsSFlHcWJib3BwaE1UMWZKQzU3RDRhWjdpQTJXUVFWc1oyaDRWbC82eTdkM1lBSDYyUTNKbFR5ZTVnOFFVazI4TmxocU5Da04yaWVOM3ZqMHp0Y3cwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjYzMzk2CWZpbGU6Tm92YWx5LmFwcC50YXIuZ3oKdk96cldrZ3VERnhUNUZzbk5nM2pWNjl6Z1h6UDg2YkkrOEdMamRQVFBBb0NEZkhOd0s2UG44TXRFY0x6QXp3MS8zWjFWNDgweFlFcnVVOWl0MlJzQ1E9PQo=",
+      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.100/Novaly_x64.app.tar.gz"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQUt2WCsycDFOaUxUYTdtN3hGODc5czZVRXBRclg0TmdOR1NIS29zeHpYaklRMXVRalVUVG11VGVVVUhwZWpoOE93R1hLZW1zWGJBYzdzaUlLSmFQSWdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkxNTQ4NjMxCWZpbGU6Tm92YWx5XzEuMC45OV94NjQtc2V0dXAuZXhlClYyODlSYy9CdU1mZTRuRWpYVTZJWllpL2RGM3NLQlFVZy9KTFJHbk9UekplaGpqVUJVcy96S0VrczBzYS9VZUVBM2JvanJMV0dNNVFnMitteUNIaERBPT0K",
-      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.99/Novaly_1.0.99_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQU1yTnN6MldScDUzUzNIUURMQVA1Ym53eFVIYnBGK1NJWkxLanVtak9kazFRcmVsU1NmUFhSNndlS1paZisyUnEwNnF4dERTZ3BxSkVaTTBTZFJoZVFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjYzODQ5CWZpbGU6Tm92YWx5XzEuMC4xMDBfeDY0LXNldHVwLmV4ZQpyZHkrR2R4TWUyTmk0VTVvQ3FvWHI1cGw5SnJHb0NXWWJKMzBGN3drbVRBQkUxRmpJazN0NEhkWW5CRzhGakgrb2swY25ZRzl5aC9lbWRyZmZ5Q2ZBUT09Cg==",
+      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.100/Novaly_1.0.100_x64-setup.exe"
     },
     "windows-x86_64-nsis": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQUt2WCsycDFOaUxUYTdtN3hGODc5czZVRXBRclg0TmdOR1NIS29zeHpYaklRMXVRalVUVG11VGVVVUhwZWpoOE93R1hLZW1zWGJBYzdzaUlLSmFQSWdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkxNTQ4NjMxCWZpbGU6Tm92YWx5XzEuMC45OV94NjQtc2V0dXAuZXhlClYyODlSYy9CdU1mZTRuRWpYVTZJWllpL2RGM3NLQlFVZy9KTFJHbk9UekplaGpqVUJVcy96S0VrczBzYS9VZUVBM2JvanJMV0dNNVFnMitteUNIaERBPT0K",
-      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.99/Novaly_1.0.99_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQU1yTnN6MldScDUzUzNIUURMQVA1Ym53eFVIYnBGK1NJWkxLanVtak9kazFRcmVsU1NmUFhSNndlS1paZisyUnEwNnF4dERTZ3BxSkVaTTBTZFJoZVFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjYzODQ5CWZpbGU6Tm92YWx5XzEuMC4xMDBfeDY0LXNldHVwLmV4ZQpyZHkrR2R4TWUyTmk0VTVvQ3FvWHI1cGw5SnJHb0NXWWJKMzBGN3drbVRBQkUxRmpJazN0NEhkWW5CRzhGakgrb2swY25ZRzl5aC9lbWRyZmZ5Q2ZBUT09Cg==",
+      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.100/Novaly_1.0.100_x64-setup.exe"
     },
     "windows-x86_64-msi": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQUI3SlRiUGc4YUM0ZVYzeGs5Q3RDdCtxQlIra1RwVnNHaDNJbzlyOGQ4TzhLenVTcEtiR3dRYmtURHlhbVExZ1o5alNXTXU5MzlPelBMVGRQQkR5R3djPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkxNTQ4NjMxCWZpbGU6Tm92YWx5XzEuMC45OV94NjRfZW4tVVMubXNpCnBGRjFqSktJUTAvV2lvOW43bFJLbDhuUDR3VGhjMGFtUWwrYXRKZW5LU01qaXU1T3BMdW45NmNmTkZMK1JEOWlrZGNiK09TTlNOOXlDNUNaWG10TkFBPT0K",
-      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.99/Novaly_1.0.99_x64_en-US.msi"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQUJLdWlnbUVjbE1YN0QrT2JEaDFhZmdpamRmNGNOM1hUUkYvT3A0ZjJ1YUgvUkRBMkhEa3BSMGMvU3NrV0JNd21WQlZMMmxnQU0rMWdrVk15R1NuSUE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjYzODQ5CWZpbGU6Tm92YWx5XzEuMC4xMDBfeDY0X2VuLVVTLm1zaQprWGRXZ2NBYmViY0QxOUZMcnpYaXR6TkRxdWU0aTJyMkF0MGRnOTRxcC9yNW9HTzBGSDdLL0svdWtTcHphMlVHd2tqVnoyL09xUjJvTnI5eTVGLzFCZz09Cg==",
+      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.100/Novaly_1.0.100_x64_en-US.msi"
     },
     "linux-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQUJMTmVwZFAybWxTSW9LdHlNU2VQZXNqdktsV3h0ZC9xZjE0REx3SFBhdHNXdzNjb1FqTFdhaXk3eDM5SitRSi96eUkvaGNMSDk1ZmNvTXdoNnlnTWdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkxNTQ5MDE1CWZpbGU6Tm92YWx5XzEuMC45OV9hbWQ2NC5BcHBJbWFnZQpXYkZ2YzZpL21kalNwWng2UUVjYWgzS1lsbXBMckw5TTZHalIxSTUxZmhiU3VVUnE5MGRoN0pYUVEzSlVXRGRPL0NDRERXRXNnbVdpQUJVcitkelFBdz09Cg==",
-      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.99/Novaly_1.0.99_amd64.AppImage"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQU1jTEt4NVFRbTA5THhKV2lHTy80ZWZNSmFHZ3Bycyt3VDlXMnRvU1pyNkZFZWQwQ3dYdERabzVHVHBpdEVEN1o2dldjQ1QyZnBpa3lDaGdBbTQ3MXcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjY0MTk3CWZpbGU6Tm92YWx5XzEuMC4xMDBfYW1kNjQuQXBwSW1hZ2UKUjVnTHdWc1FxaTQ1d1NrRDNpd1B1eXZoajNwZWJHcFRHNHRrTDVUaTRlNG1qeTZMS2FETGFGUndVZlRqMHdua3cxZ2VsY0Q0QVB2dGdDdkkvM2NYREE9PQo=",
+      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.100/Novaly_1.0.100_amd64.AppImage"
     },
     "linux-x86_64-appimage": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQUJMTmVwZFAybWxTSW9LdHlNU2VQZXNqdktsV3h0ZC9xZjE0REx3SFBhdHNXdzNjb1FqTFdhaXk3eDM5SitRSi96eUkvaGNMSDk1ZmNvTXdoNnlnTWdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkxNTQ5MDE1CWZpbGU6Tm92YWx5XzEuMC45OV9hbWQ2NC5BcHBJbWFnZQpXYkZ2YzZpL21kalNwWng2UUVjYWgzS1lsbXBMckw5TTZHalIxSTUxZmhiU3VVUnE5MGRoN0pYUVEzSlVXRGRPL0NDRERXRXNnbVdpQUJVcitkelFBdz09Cg==",
-      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.99/Novaly_1.0.99_amd64.AppImage"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQU1jTEt4NVFRbTA5THhKV2lHTy80ZWZNSmFHZ3Bycyt3VDlXMnRvU1pyNkZFZWQwQ3dYdERabzVHVHBpdEVEN1o2dldjQ1QyZnBpa3lDaGdBbTQ3MXcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjY0MTk3CWZpbGU6Tm92YWx5XzEuMC4xMDBfYW1kNjQuQXBwSW1hZ2UKUjVnTHdWc1FxaTQ1d1NrRDNpd1B1eXZoajNwZWJHcFRHNHRrTDVUaTRlNG1qeTZMS2FETGFGUndVZlRqMHdua3cxZ2VsY0Q0QVB2dGdDdkkvM2NYREE9PQo=",
+      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.100/Novaly_1.0.100_amd64.AppImage"
     },
     "linux-x86_64-deb": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQVBvWkRlcUJYTUpCclNmTFYzc0hjVTR2SUVjWEt2eDFYRnBSQ2F2VEdzUUpQK2RQSFlMVEt2T1JLQVkrVUQvQzZBbnJxK0x1a3o0OUZpeWEza0V1ekFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkxNTQ5MDE1CWZpbGU6Tm92YWx5XzEuMC45OV9hbWQ2NC5kZWIKUVRtM1ZKb3dYQ2dMM1M1M0tMbW9WaWVmejlPWmhydFdDNW9YUzlsbjdQNkNQZlh5N1lqdHF6T3dNclZjb2ZXRlVjRXBuSXVGRnZYcXphTGhDa0FzQlE9PQo=",
-      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.99/Novaly_1.0.99_amd64.deb"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQUY0LzhLRVQ4bHlyTkRxQkpxVFpkVEFWQ1lhSnZEQTFVZ0VlZnlpZTl6dTl6ZCt5cVN0TTRjM2oxWUdQeTN6UHlMZGV2emJQdFo0dkQvUmFaSmVVbEFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjY0MTk3CWZpbGU6Tm92YWx5XzEuMC4xMDBfYW1kNjQuZGViClNNT3UwN3RmMWhQM3NmR1lkWE1iVXdZQTB1MXBpeWVLR0FaREdKYUVoeUtLK2N3TEtpN1R3b01GTFQ4Z29KZDRqeUZNVkVEckYwNDlDQUpQc3JJREFBPT0K",
+      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.100/Novaly_1.0.100_amd64.deb"
     },
     "linux-x86_64-rpm": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQUdGMVpKV3laSEZLU0E4L2hFSG4rdWhHMzdBd0pQc0dHY1Y3RVc4Nm5tVE4ycDEyOHpCTUZtMnJXR1VuaFA5dU9BamkyemliNXBzd1FqamtXa1loZVFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkxNTQ5MDE1CWZpbGU6Tm92YWx5LTEuMC45OS0xLng4Nl82NC5ycG0KR05WWlNFbmFmV3ZuVkU0VjlFazZRWVBKc0FvMXNiQXAvdnRXMmM5bmNkT09ER2pNV2VvbmJHbk54WDl2WDViSy93SW81RGNNQmNRREd0ZHU5RGJXQ1E9PQo=",
-      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.99/Novaly-1.0.99-1.x86_64.rpm"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUY2FzblpDdDRlQURKUVY5RWRJZXVoUTE0U3ZLQytiSTdQaTY5YThja2RIakFNSVpNcEs4SmEvRXNPSG9JZVN4QndBYUhsSW1taTdlSThwVW9ndkNJTkV0NFhNbGREdFFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjY0MTk3CWZpbGU6Tm92YWx5LTEuMC4xMDAtMS54ODZfNjQucnBtCjdrMjBhZ1lYSU1xYTBJTXlvS0t2MGkzRDZxNjFrRTRqSVFLYSs4ZWx2QkFzcTQrdi9JcFpxclNXMzZWZXpSWDUxQ2t3WEpMcWxseG9QR2JueUQ4Y0NRPT0K",
+      "url": "https://github.com/Nonal5/Novaly/releases/download/v1.0.100/Novaly-1.0.100-1.x86_64.rpm"
     }
   }
 }
