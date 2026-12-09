@@ -57,6 +57,9 @@
       "icons/icon.ico"
     ],
     "category": "Game",
-    "createUpdaterArtifacts": true
+    "createUpdaterArtifacts": true,
+    "iOS": {
+      "developmentTeam": "2JJC9XRU9X"
+    }
   }
 }
