@@ -1,6 +1,7 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
-        import { initializeAuth, browserLocalPersistence, browserSessionPersistence, getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signInWithCredential, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
-        import { initializeFirestore, collection, query, where, getDocs, setDoc, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";        
+        import { initializeAuth, browserLocalPersistence, browserSessionPersistence, getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, OAuthProvider, signInWithPopup, signInWithCredential, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
+        import { initializeFirestore, collection, query, where, getDocs, setDoc, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+        import { APPLE_DISPONIBLE, demanderJetonApple, messageErreurApple } from "./connexion-apple.js";        
         const firebaseConfig = {
             apiKey: "AIzaSyBfM8rodwJivN1vW8Vt9WJRvELIPxozvBg",
             authDomain: "novaly-a80f7.firebaseapp.com",
@@ -290,7 +291,7 @@ function contenuJeton(jwt) {
     } catch (e) { return {}; }
 }
 
-// Suite commune après une connexion Google réussie (pop-up ou navigateur).
+// Suite commune après une connexion Google ou Apple réussie (pop-up, navigateur ou fenêtre Apple).
 async function apresConnexionGoogle(user) {
     if (await etatA2F(user) === 'requise') {
         await demanderCode2FA(user);
@@ -388,6 +389,36 @@ if (window.__TAURI__ && window.__TAURI__.deepLink) {
     if (enAttente) { sessionStorage.removeItem('lien_google'); recevoirLienGoogle(enAttente); }
     else getCurrent().then(urls => (urls || []).forEach(recevoirLienGoogle)).catch(() => {});
 }
+
+// ---------- Connexion Apple (appli iPhone uniquement) ----------
+// Fenêtre Apple native, puis même suite que Google : A2F éventuelle, sinon profil existant
+// ou choix du pseudo pour un nouveau compte (même écran, même création du profil Firestore).
+if (APPLE_DISPONIBLE) document.querySelectorAll('.btn-apple, .btn-apple-separateur').forEach(b => { b.style.display = 'flex'; });
+
+window.loginWithApple = async function() {
+    hideErrors();
+    const zoneErreur = document.getElementById('register-section').style.display === 'block' ? 'reg-error' : 'login-error';
+    try {
+        const r = await demanderJetonApple();
+        const credential = new OAuthProvider('apple.com').credential({ idToken: r.idToken, rawNonce: r.rawNonce });
+        const cred = await signInWithCredential(auth, credential);
+        // Apple ne donne le nom qu'à la toute première connexion : on le garde tout de suite
+        const nomApple = [r.prenom, r.nom].filter(Boolean).join(' ').trim();
+        if (nomApple && !cred.user.displayName) {
+            await updateProfile(cred.user, { displayName: nomApple }).catch(() => {});
+        }
+        const suggestion = (r.prenom || nomApple).replace(/\s+/g, '').slice(0, 20);
+        const champPseudo = document.getElementById('google-username');
+        if (champPseudo && suggestion && !champPseudo.value) champPseudo.value = suggestion;
+        await apresConnexionGoogle(cred.user);
+    } catch (error) {
+        const message = messageErreurApple(error);
+        if (!message) return;   // fenêtre Apple fermée par le joueur
+        console.error("Connexion Apple :", error);
+        montrerSection(zoneErreur === 'reg-error' ? 'register-section' : 'login-section');
+        showError(zoneErreur, message);
+    }
+};
 
 window.finalizeGoogleLogin = async function() {
     hideErrors();

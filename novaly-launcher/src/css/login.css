@@ -212,3 +212,13 @@ img.logo { display: block; height: 20px; width: auto; margin: 0 0 26px; user-sel
 
 /* Launcher : barre de titre discrète sur le fond uni */
 .custom-titlebar { background: transparent; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+
+/* « Se connecter avec Apple » (iPhone uniquement) : style imposé par Apple (fond blanc sur
+   fond sombre, logo et texte noirs), même taille que le bouton Google et placé au-dessus. */
+.btn-apple {
+    display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+    min-height: 48px; margin: 0 0 12px; background: #fff; color: #000; border: 1px solid #fff;
+    font-weight: 600; font-size: 16px; letter-spacing: 0; -webkit-font-smoothing: antialiased;
+}
+.btn-apple:hover, .btn-apple:active { background: #fff; color: #000; }
+.btn-apple svg { width: 17px; height: 20px; fill: #000; flex-shrink: 0; margin-top: -3px; }

@@ -38,3 +38,7 @@ tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
 
 tauri-plugin-process = "2"
 tauri-plugin-shell = "2"
+
+# « Se connecter avec Apple » natif : iPhone uniquement (plugin local, code Swift dans plugins/connexion-apple/ios)
+[target.'cfg(target_os = "ios")'.dependencies]
+tauri-plugin-connexion-apple = { path = "plugins/connexion-apple" }

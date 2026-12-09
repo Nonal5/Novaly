@@ -52,6 +52,9 @@ pub fn run() {
         .plugin(tauri_plugin_shell::init())
         .plugin(tauri_plugin_process::init())
         .plugin(tauri_plugin_updater::Builder::new().build());
+    // iPhone : « Se connecter avec Apple » natif (exigé par l'App Store, règle 4.8)
+    #[cfg(target_os = "ios")]
+    let builder = builder.plugin(tauri_plugin_connexion_apple::init());
     builder
         // Les liens "novaly://" (site web, retour après paiement)
         .plugin(tauri_plugin_deep_link::init())
