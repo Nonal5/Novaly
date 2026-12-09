@@ -1,6 +1,6 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signInWithCredential, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
-        import { getFirestore, collection, query, where, getDocs, setDoc, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";        
+        import { initializeAuth, browserLocalPersistence, browserSessionPersistence, getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signInWithCredential, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
+        import { initializeFirestore, collection, query, where, getDocs, setDoc, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";        
         const firebaseConfig = {
             apiKey: "AIzaSyBfM8rodwJivN1vW8Vt9WJRvELIPxozvBg",
             authDomain: "novaly-a80f7.firebaseapp.com",
@@ -12,9 +12,14 @@
         };
 
         const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
+        // Sur mobile, l'initialisation par défaut de Firebase Auth reste bloquée dans la WebView (IndexedDB sur tauri://) :
+// Firestore attend Auth pour chaque requête, donc la boutique restait sur « Chargement des jeux… ».
+// On initialise Auth avec le stockage local simple, sans IndexedDB ni résolveur de popup (inutile dans Tauri).
+const auth = window.NOVALY_MOBILE
+    ? initializeAuth(app, { persistence: [browserLocalPersistence, browserSessionPersistence] })
+    : getAuth(app);
         const provider = new GoogleAuthProvider();
-        const db = getFirestore(app);
+        const db = initializeFirestore(app, window.NOVALY_MOBILE ? { experimentalForceLongPolling: true } : { experimentalAutoDetectLongPolling: true });
 
         const ENDPOINT_ENVOYER_CODE_2FA = "https://us-central1-novaly-a80f7.cloudfunctions.net/envoyerCode2FA";
         const ENDPOINT_VERIFIER_CODE_2FA = "https://us-central1-novaly-a80f7.cloudfunctions.net/verifierCode2FA";

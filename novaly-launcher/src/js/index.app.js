@@ -1,6 +1,6 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
-        import { getAuth, updateProfile, onAuthStateChanged, signOut, deleteUser, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc, collection, query, where, getDocs, addDoc, serverTimestamp, deleteDoc, onSnapshot, orderBy, arrayUnion, writeBatch, deleteField } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+        import { initializeAuth, browserLocalPersistence, browserSessionPersistence, getAuth, updateProfile, onAuthStateChanged, signOut, deleteUser, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
+        import { initializeFirestore, doc, setDoc, getDoc, collection, query, where, getDocs, addDoc, serverTimestamp, deleteDoc, onSnapshot, orderBy, arrayUnion, writeBatch, deleteField } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
         import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-storage.js";
 
         const firebaseConfig = {
@@ -14,8 +14,15 @@
         };
 
         const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
+        // Sur mobile, l'initialisation par défaut de Firebase Auth reste bloquée dans la WebView (IndexedDB sur tauri://) :
+// Firestore attend Auth pour chaque requête, donc la boutique restait sur « Chargement des jeux… ».
+// On initialise Auth avec le stockage local simple, sans IndexedDB ni résolveur de popup (inutile dans Tauri).
+const auth = window.NOVALY_MOBILE
+    ? initializeAuth(app, { persistence: [browserLocalPersistence, browserSessionPersistence] })
+    : getAuth(app);
+        // Dans les WebView mobiles (WKWebView / Android), le flux WebChannel de Firestore peut rester bloqué :
+// on force le « long polling » sur mobile pour que la requête aboutisse.
+const db = initializeFirestore(app, window.NOVALY_MOBILE ? { experimentalForceLongPolling: true } : { experimentalAutoDetectLongPolling: true });
         const storage = getStorage(app);
 
         // ---------------- SÉCURITÉ : ANTI-XSS ----------------

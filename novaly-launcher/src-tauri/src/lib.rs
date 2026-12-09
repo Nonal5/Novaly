@@ -33,6 +33,9 @@ fn lancer_jeu(chemin: String) -> Result<(), String> {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    // Sur mobile (pas de plugin updater), aucun fournisseur crypto rustls n'est installé : sans lui,
+    // la création d'un client reqwest fait planter l'appli au démarrage.
+    let _ = rustls::crypto::ring::default_provider().install_default();
     let builder = tauri::Builder::default();
     // Doit être le premier plugin : si Novaly est déjà ouvert, on remet sa fenêtre au premier plan
     // (et le lien novaly:// reçu est transmis au plugin deep-link). Bureau uniquement.
