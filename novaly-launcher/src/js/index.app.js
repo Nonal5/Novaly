@@ -812,7 +812,7 @@ window.actualiserBibliotheque = async function() {
                 const savedPath = localStorage.getItem('install_path_' + gameId);
 
                 // Détermine l'action rapide en fonction du stockage local
-                let actionBtn = window.NOVALY_MOBILE ? NOTE_PC_MAC : savedPath 
+                let actionBtn = window.NOVALY_MOBILE ? boutonStoreMobile(gameData) : savedPath 
                     ? `<button class="btn btn-success btn-bloc" style="margin-top: 10px;" onclick="event.stopPropagation(); window.afficherPageJeu(${jsArg(gameId)})">► Jouer</button>`
                     : `<button class="btn btn-accent btn-bloc" style="margin-top: 10px;" onclick="event.stopPropagation(); telechargerJeu(${jsArg(gameId)})">Télécharger</button>`;
 
@@ -1438,6 +1438,20 @@ const NOMS_SYSTEMES = { mac: 'macOS', win: 'Windows', linux: 'Linux' };
 
 const NOTE_PC_MAC = `<div class="note-pc-mac">🖥️ Disponible sur PC et Mac</div>`;
 
+// Mobile : chaque jeu a sa propre appli sur l'App Store / le Play Store.
+// Champs Firestore du jeu : appStoreUrl (iOS) et playStoreUrl (Android).
+function boutonStoreMobile(gameData) {
+    const android = window.NOVALY_PLATEFORME === 'android';
+    const url = android ? gameData.playStoreUrl : gameData.appStoreUrl;
+    if (!url || !/^https:\/\//.test(url)) return `<div class="note-pc-mac">📱 Bientôt sur mobile</div>`;
+    const libelle = android ? 'Télécharger sur Google Play' : "Télécharger sur l'App Store";
+    return `<button class="btn btn-primary btn-bloc btn-store-mobile" onclick="event.stopPropagation(); window.ouvrirStoreMobile(${jsArg(url)})">${libelle}</button>`;
+}
+window.ouvrirStoreMobile = async function(url) {
+    try { await window.__TAURI__.core.invoke("plugin:opener|open_url", { url }); }
+    catch (e) { window.location.href = url; }
+};
+
 // --- 1. FONCTION AFFICHER PAGE JEU (Gère OS + Version) ---
 window.afficherPageJeu = async function(gameId) {
     navigateTo('#jeu', 'game-detail');
@@ -1457,8 +1471,8 @@ window.afficherPageJeu = async function(gameId) {
         const possede = window.mesJeux && window.mesJeux.includes(gameId);
 
         if (window.NOVALY_MOBILE) {
-            // Application compagnon : ni achat, ni installation, ni lancement
-            zoneAction.innerHTML = NOTE_PC_MAC;
+            // Mobile : redirection vers la page du jeu sur l'App Store / le Play Store
+            zoneAction.innerHTML = boutonStoreMobile(gameData);
         } else if (!possede) {
             zoneAction.innerHTML = `<button class="btn btn-primary btn-bloc btn-lg" onclick="acheterJeu(${jsArg(gameId)})">${libelleBoutonAchat(gameData)}</button>`;
         } else {

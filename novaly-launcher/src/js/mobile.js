@@ -9,5 +9,6 @@
     } catch (e) {}
     if (!estMobile && window.__TAURI__) estMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     window.NOVALY_MOBILE = estMobile;
+    window.NOVALY_PLATEFORME = estMobile ? (p || (/Android/i.test(navigator.userAgent) ? 'android' : 'ios')) : null;
     if (estMobile) document.documentElement.classList.add('is-mobile');
 })();
