@@ -49,6 +49,12 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/parental/$(request.auth.uid)).data.get('chatBloque', false) == true;
     }
 
+    // Le joueur uid a bloqué l'utilisateur connecté (liste « bloques » de son profil privé)
+    function mABloque(uid) {
+      return exists(/databases/$(database)/documents/users/$(uid)/private/profil)
+        && request.auth.uid in get(/databases/$(database)/documents/users/$(uid)/private/profil).data.get('bloques', []);
+    }
+
     function sontAmis(uid, ami) {
       return exists(/databases/$(database)/documents/users/$(uid)/friends/$(ami));
     }
@@ -153,6 +159,7 @@ service cloud.firestore {
         && demandeId == request.auth.uid + '_' + request.resource.data.receiverId
         && request.resource.data.senderId == request.auth.uid
         && request.resource.data.receiverId != request.auth.uid
+        && !mABloque(request.resource.data.receiverId)
         && request.resource.data.status == 'pending'
         && request.resource.data.senderPseudo is string
         && request.resource.data.senderPseudo.size() <= 40
@@ -191,6 +198,28 @@ service cloud.firestore {
         && resource.data.senderId != request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
         && request.resource.data.status == 'read';
+    }
+
+    // ---------- Signalements (App Store, règle 1.2) ----------
+    // Écrits par les joueurs (joueur, message ou avis signalé), lus uniquement par l'équipe
+    // depuis la console Firebase : personne ne peut les lire, modifier ou supprimer ici.
+    match /signalements/{signalementId} {
+      allow create: if connecte()
+        && request.resource.data.keys().hasOnly(['type', 'signaleurId', 'signaleurPseudo', 'cibleId', 'ciblePseudo',
+                                                 'motif', 'contenu', 'reference', 'plateforme', 'date'])
+        && request.resource.data.type in ['joueur', 'message', 'avis']
+        && request.resource.data.signaleurId == request.auth.uid
+        && request.resource.data.cibleId is string
+        && request.resource.data.cibleId.size() > 0 && request.resource.data.cibleId.size() <= 128
+        && request.resource.data.cibleId != request.auth.uid
+        && request.resource.data.motif is string && request.resource.data.motif.size() <= 60
+        && request.resource.data.get('signaleurPseudo', '') is string && request.resource.data.get('signaleurPseudo', '').size() <= 40
+        && request.resource.data.get('ciblePseudo', '') is string && request.resource.data.get('ciblePseudo', '').size() <= 40
+        && request.resource.data.get('contenu', '') is string && request.resource.data.get('contenu', '').size() <= 2000
+        && request.resource.data.get('reference', '') is string && request.resource.data.get('reference', '').size() <= 300
+        && request.resource.data.get('plateforme', '') is string && request.resource.data.get('plateforme', '').size() <= 20
+        && request.resource.data.date == request.time;
+      allow read, update, delete: if false;
     }
 
     // ---------- Catalogue des jeux (modifiable uniquement depuis la console Firebase) ----------

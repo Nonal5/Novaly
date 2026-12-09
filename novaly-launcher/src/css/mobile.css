@@ -105,3 +105,19 @@ html.is-mobile .login-fond { align-items: flex-start; overflow-y: auto; padding:
 html.is-mobile .login-box { padding: 28px 20px; margin: auto; max-width: 420px; }
 html.is-mobile .login-box .logo { max-width: 70%; height: auto; }
 html.is-mobile .form-group input { font-size: 16px; }
+
+/* Pied de page : pas de boutons de téléchargement (App Store, Google Play, Windows, Mac, Linux)
+   dans l'appli mobile, seulement une mention de la version PC et Mac */
+.footer-note-mobile { display: none; }
+html.is-mobile .footer-note-mobile { display: block; color: #aaa; font-size: 13px; margin: 6px 0 0; }
+html.is-mobile .footer-downloads .app-buttons { display: none !important; }
+
+/* Signaler / bloquer un joueur (App Store, règle 1.2) : boutons propres à l'appli mobile */
+.seulement-mobile { display: none !important; }
+html.is-mobile .seulement-mobile { display: inline-flex !important; }
+html.is-mobile .chat-moderation { gap: 6px; margin-left: auto; margin-right: 10px; }
+html.is-mobile .chat-moderation .btn, html.is-mobile #friend-requests-list .btn { min-height: 32px; padding: 4px 8px; font-size: 11px; }
+html.is-mobile .lien-signaler { margin-left: 8px; color: #999; text-decoration: underline; cursor: pointer; font-size: 10px; }
+html.is-mobile #friend-requests-list .panel-inset { flex-wrap: wrap; gap: 6px; }
+html.is-mobile #friend-requests-list .panel-inset > div { flex-wrap: wrap; }
+html.is-mobile .avis-moderation { display: flex !important; gap: 12px; margin-top: 6px; }

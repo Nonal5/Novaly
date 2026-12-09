@@ -1,7 +1,8 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
-        import { initializeAuth, browserLocalPersistence, browserSessionPersistence, getAuth, updateProfile, onAuthStateChanged, signOut, deleteUser, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
-        import { initializeFirestore, doc, setDoc, getDoc, collection, query, where, getDocs, addDoc, serverTimestamp, deleteDoc, onSnapshot, orderBy, arrayUnion, writeBatch, deleteField } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+        import { initializeAuth, browserLocalPersistence, browserSessionPersistence, getAuth, updateProfile, onAuthStateChanged, signOut, deleteUser, EmailAuthProvider, OAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
+        import { initializeFirestore, doc, setDoc, getDoc, collection, query, where, getDocs, addDoc, serverTimestamp, deleteDoc, onSnapshot, orderBy, arrayUnion, arrayRemove, writeBatch, deleteField } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
         import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-storage.js";
+        import { APPLE_DISPONIBLE, demanderJetonApple, messageErreurApple } from "./connexion-apple.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBfM8rodwJivN1vW8Vt9WJRvELIPxozvBg",
@@ -31,6 +32,10 @@ const db = initializeFirestore(app, window.NOVALY_MOBILE ? { experimentalForceLo
         const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         // Argument sûr pour un attribut onclick="fonction(...)"
         const jsArg = (v) => esc(JSON.stringify(String(v ?? '')));
+        // Joueurs bloqués par l'utilisateur (voir « SIGNALER / BLOQUER UN JOUEUR »)
+        window.joueursBloques = window.joueursBloques || new Set();
+        function estBloque(uid) { return !!uid && window.joueursBloques.has(uid); }
+        window.estBloque = estBloque;
         // URL sûre pour un url('...') CSS : version brute pour element.style, version échappée pour du HTML
         const cssUrlBrut = (v) => String(v ?? '').replace(/['"()\\\s]/g, c => '%' + c.charCodeAt(0).toString(16).padStart(2, '0'));
         const cssUrl = (v) => esc(cssUrlBrut(v));
@@ -172,6 +177,7 @@ const db = initializeFirestore(app, window.NOVALY_MOBILE ? { experimentalForceLo
             onSnapshot(privateDocRef(user.uid), (docSnap) => {
                 if (docSnap.exists()) {
                     const data = docSnap.data();
+                    window.joueursBloques = new Set(Array.isArray(data.bloques) ? data.bloques : []);
 
                     if(document.getElementById('profile-firstname')) document.getElementById('profile-firstname').value = data.prenom || "";
                     if(document.getElementById('profile-lastname')) document.getElementById('profile-lastname').value = data.nom || "";
@@ -187,6 +193,14 @@ const db = initializeFirestore(app, window.NOVALY_MOBILE ? { experimentalForceLo
             } catch(error) {
                     console.error("Erreur Firestore:", error);
             }
+                // Joueurs bloqués (users/{uid}/private/profil → bloques) : lus AVANT d'afficher
+                // les demandes d'ami et les messages, pour ne jamais les montrer.
+                try {
+                    const priv = await getDoc(privateDocRef(user.uid));
+                    const liste = priv.exists() ? priv.data().bloques : null;
+                    window.joueursBloques = new Set(Array.isArray(liste) ? liste : []);
+                } catch (e) { /* hors ligne : liste vide */ }
+
                 // GESTION DES REQUÊTES D'AMIS
                 const requestsRef = collection(db, "friend_requests");
                 const qRequests = query(requestsRef, where("receiverId", "==", user.uid), where("status", "==", "pending"));
@@ -206,17 +220,29 @@ const db = initializeFirestore(app, window.NOVALY_MOBILE ? { experimentalForceLo
 
                     if(container) container.style.display = 'block';
                     let html = "";
+                    let visibles = 0;
                     snapshot.forEach(docRequest => {
                         const req = docRequest.data();
+                        // Demande d'un joueur bloqué : refusée sans être affichée
+                        if (estBloque(req.senderId)) {
+                            deleteDoc(doc(db, "friend_requests", docRequest.id)).catch(() => {});
+                            return;
+                        }
+                        visibles++;
                         html += `
                         <div class="panel-inset" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; margin-bottom: 5px;">
                             <span style="color: white; font-weight: bold; font-size: 11px;">${esc(req.senderPseudo)}</span>
                             <div style="display: flex; gap: 5px;">
                                 <button class="btn btn-success btn-sm" onclick="acceptFriend(${jsArg(docRequest.id)}, ${jsArg(req.senderId)})">OK</button>
                                 <button class="btn btn-ghost btn-ghost-danger btn-sm" onclick="declineFriend(${jsArg(docRequest.id)})">X</button>
+                                <button class="btn btn-ghost btn-sm seulement-mobile" onclick="signalerJoueur(${jsArg(req.senderId)}, ${jsArg(req.senderPseudo)})">Signaler</button>
+                                <button class="btn btn-ghost btn-ghost-danger btn-sm seulement-mobile" onclick="bloquerJoueur(${jsArg(req.senderId)}, ${jsArg(req.senderPseudo)})">Bloquer</button>
                             </div>
                         </div>`;
                     });
+                    window.pendingReqCount = visibles;
+                    window.updateGlobalBadge();
+                    if (container && !visibles) container.style.display = 'none';
                     if(listEl) listEl.innerHTML = html;
                 });
 
@@ -240,6 +266,7 @@ const db = initializeFirestore(app, window.NOVALY_MOBILE ? { experimentalForceLo
                     for (const docFriend of snapshot.docs) {
                         const friendLink = docFriend.data();
                         const friendId = docFriend.id;
+                        if (estBloque(friendId)) continue;
 
                         const friendSnap = await getDoc(doc(db, "users", friendId));
                         const friendData = friendSnap.exists() ? friendSnap.data() : null;
@@ -557,10 +584,38 @@ if(onlineList) onlineList.innerHTML = onlineCount > 0 ? onlineHtml : '<p style="
             return !u.providerData.some(p => p.providerId === 'password');
         }
 
+        // Compte connecté avec Apple : sur iPhone, on confirme en se reconnectant avec Apple.
+        function compteApple() {
+            const u = auth.currentUser;
+            return !!u && u.providerData.some(p => p.providerId === 'apple.com');
+        }
+
+        // Révoque l'autorisation « Se connecter avec Apple » (Novaly disparaît des identifiants
+        // Apple du joueur). Le code d'autorisation à usage unique vient de la reconnexion Apple ;
+        // Firebase l'échange avec Apple (clé configurée dans le fournisseur Apple de Firebase).
+        // Sans succès (fournisseur incomplet, hors ligne…), la suppression continue quand même.
+        async function revoquerJetonApple(user, authorizationCode) {
+            if (!authorizationCode) return;
+            try {
+                const r = await fetch("https://identitytoolkit.googleapis.com/v2/accounts:revokeToken?key=" + firebaseConfig.apiKey, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ providerId: "apple.com", tokenType: "CODE", token: authorizationCode, idToken: await user.getIdToken() })
+                });
+                if (!r.ok) console.warn("Révocation Apple refusée :", r.status, await r.text().catch(() => ''));
+            } catch (e) { console.warn("Révocation Apple impossible :", e); }
+        }
+
         window.ouvrirSuppressionCompte = function() {
             const sansMdp = compteSansMotDePasse();
+            const apple = sansMdp && compteApple();
             document.getElementById('delete-champs-mdp').style.display = sansMdp ? 'none' : 'block';
             document.getElementById('delete-google-info').style.display = sansMdp ? 'block' : 'none';
+            document.getElementById('delete-google-info').innerText = apple
+                ? (APPLE_DISPONIBLE
+                    ? "Votre compte est connecté avec Apple. Pour confirmer la suppression, vous allez vous reconnecter avec Apple."
+                    : "Votre compte est connecté avec Apple. Pour le supprimer, utilisez l'appli Novaly sur iPhone, ou reconnectez-vous puis supprimez-le dans les 5 minutes.")
+                : "Votre compte est connecté avec Google. Pour supprimer votre compte, vous devez vous être connecté il y a moins de 5 minutes. Sinon, déconnectez-vous, reconnectez-vous avec Google, puis revenez ici.";
             document.getElementById('delete-id-titre').innerText = sansMdp ? 'Confirmez la suppression :' : 'Confirmez votre identité :';
             document.getElementById('delete-confirm-box').style.display = 'block';
         };
@@ -570,14 +625,28 @@ if(onlineList) onlineList.innerHTML = onlineCount > 0 ? onlineHtml : '<p style="
             const user = auth.currentUser;
             if (!user) return;
             const sansMdp = compteSansMotDePasse();
+            const apple = sansMdp && compteApple();
+            let codeApple = null;
 
             try {
-                if (sansMdp) {
+                if (apple && APPLE_DISPONIBLE) {
+                    // Reconnexion avec Apple (fenêtre native), exigée par Firebase pour supprimer
+                    let r;
+                    try {
+                        r = await demanderJetonApple();
+                    } catch (e) {
+                        const m = messageErreurApple(e);
+                        if (m) { msg.innerText = m; msg.style.display = "block"; }
+                        return;
+                    }
+                    await reauthenticateWithCredential(user, new OAuthProvider('apple.com').credential({ idToken: r.idToken, rawNonce: r.rawNonce }));
+                    codeApple = r.authorizationCode;
+                } else if (sansMdp) {
                     // Firebase n'autorise la suppression qu'après une connexion récente (5 min).
                     // On le vérifie AVANT d'effacer les données, pour ne pas les perdre si ça échoue.
                     const { authTime } = await user.getIdTokenResult(true);
                     if (Date.now() - new Date(authTime).getTime() > 4 * 60 * 1000) {
-                        msg.innerText = "Pour votre sécurité, reconnectez-vous avec Google (menu « Se déconnecter »), puis supprimez votre compte tout de suite.";
+                        msg.innerText = "Pour votre sécurité, reconnectez-vous avec " + (apple ? "Apple" : "Google") + " (menu « Se déconnecter »), puis supprimez votre compte tout de suite.";
                         msg.style.display = "block";
                         return;
                     }
@@ -593,6 +662,7 @@ if(onlineList) onlineList.innerHTML = onlineCount > 0 ? onlineHtml : '<p style="
                     await reauthenticateWithCredential(user, credential);
                 }
 
+                if (codeApple) await revoquerJetonApple(user, codeApple);
                 await deleteDoc(privateDocRef(user.uid));
                 await deleteDoc(doc(db, "users", user.uid));
                 await deleteUser(user);
@@ -600,7 +670,7 @@ if(onlineList) onlineList.innerHTML = onlineCount > 0 ? onlineHtml : '<p style="
                 localStorage.clear();
                 window.location.href = "index.html";
             } catch (error) {
-                msg.innerText = sansMdp ? "Suppression impossible : reconnectez-vous avec Google puis réessayez." : "Identifiants incorrects.";
+                msg.innerText = sansMdp ? "Suppression impossible : reconnectez-vous avec " + (apple ? "Apple" : "Google") + " puis réessayez." : "Identifiants incorrects.";
                 msg.style.display = "block";
             }
         };
@@ -888,8 +958,10 @@ window.actualiserBibliotheque = async function() {
         }
 
         window.ouvrirChat = function(friendId, friendPseudo) {
+            if (estBloque(friendId)) return;
             document.getElementById('chat-box').style.display = 'flex';
             document.getElementById('chat-title').innerText = "Discussion avec " + friendPseudo;
+            window.currentFriendPseudo = friendPseudo;
 
             window.currentFriendId = friendId;
             const chatId = [auth.currentUser.uid, friendId].sort().join('_');
@@ -907,7 +979,9 @@ window.actualiserBibliotheque = async function() {
 
                 // Tri côté client : les anciens messages mélangent deux formats de date
                 const messages = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                    .filter(m => !estBloque(m.senderId))
                     .sort((a, b) => enMillis(a.timestamp) - enMillis(b.timestamp));
+                window.messagesChat = {};
 
                 messages.forEach(msg => {
                     const msgId = msg.id;
@@ -919,6 +993,7 @@ window.actualiserBibliotheque = async function() {
                         lastDateStr = dateStr;
                     }
 
+                    if (!isMe) window.messagesChat[msgId] = String(msg.text ?? msg.texte ?? '');
                     const timeStr = msg.timestamp ? new Date(enMillis(msg.timestamp)).toLocaleTimeString('fr-FR', {hour: '2-digit', minute:'2-digit'}) : '';
 
                     if (!isMe && msg.status !== 'read') {
@@ -941,6 +1016,7 @@ window.actualiserBibliotheque = async function() {
                             </div>
                             <div style="align-self: ${isMe ? 'flex-end' : 'flex-start'}; font-size: 9px; color: #777; margin-top: 4px; display: flex; align-items: center;">
                                 ${timeStr} ${statusHtml}
+                                ${isMe ? '' : `<span class="seulement-mobile lien-signaler" onclick="signalerMessage(${jsArg(msgId)})">Signaler</span>`}
                             </div>
                         </div>`;
                 });
@@ -983,6 +1059,123 @@ window.actualiserBibliotheque = async function() {
             const input = document.getElementById('chat-input');
             input.value = `🎮 Viens jouer à ${titre} avec moi ! [novaly://game/${gameId}]`;
             await window.envoyerMessage();
+        };
+
+        // ================= SIGNALER / BLOQUER UN JOUEUR (App Store, règle 1.2) =================
+        // Signaler : un document dans la collection « signalements » (qui, quoi, quand), lu par
+        // l'équipe depuis la console Firebase. Bloquer : le joueur est ajouté à
+        // users/{moi}/private/profil → bloques ; l'amitié est retirée (plus de messages possibles),
+        // ses demandes d'ami sont refusées et ses messages / avis ne sont plus affichés.
+
+        const MOTIFS_SIGNALEMENT = ["Harcèlement ou insultes", "Contenu choquant ou sexuel", "Spam ou arnaque", "Usurpation d'identité", "Autre"];
+
+        function fenetreSignalement(titre, enregistrer) {
+            document.getElementById('fenetre-signalement')?.remove();
+            const f = document.createElement('div');
+            f.id = 'fenetre-signalement';
+            f.innerHTML = `<div class="fenetre-fond" style="position: fixed; inset: 0; z-index: 9998;"></div>
+                <div class="fenetre-boite" style="position: fixed; z-index: 9999; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(420px, calc(100vw - 32px)); box-sizing: border-box;">
+                    <h3 style="margin: 0 0 6px; color: #fff;">${esc(titre)}</h3>
+                    <p style="margin: 0 0 14px; color: #aaa; font-size: 13px;">Pourquoi signalez-vous ce contenu ? L'équipe Novaly examine chaque signalement sous 24 heures.</p>
+                    ${MOTIFS_SIGNALEMENT.map((m, i) => `<label style="display: flex; gap: 10px; align-items: center; padding: 8px 0; color: #ddd; font-size: 14px;"><input type="radio" name="motif-signalement" value="${esc(m)}" ${i === 0 ? 'checked' : ''}> ${esc(m)}</label>`).join('')}
+                    <div style="display: flex; gap: 10px; margin-top: 14px;">
+                        <button class="btn btn-ghost" style="flex: 1;" data-action="annuler">Annuler</button>
+                        <button class="btn btn-danger" style="flex: 1;" data-action="envoyer">Signaler</button>
+                    </div>
+                </div>`;
+            document.body.appendChild(f);
+            const fermer = () => f.remove();
+            f.querySelector('.fenetre-fond').addEventListener('click', fermer);
+            f.querySelector('[data-action="annuler"]').addEventListener('click', fermer);
+            f.querySelector('[data-action="envoyer"]').addEventListener('click', async () => {
+                const motif = (f.querySelector('input[name="motif-signalement"]:checked') || {}).value || 'Autre';
+                fermer();
+                try {
+                    await enregistrer(motif);
+                    notifier("Merci, votre signalement a été envoyé à l'équipe Novaly.", { type: 'succes' });
+                } catch (e) {
+                    console.error("Signalement :", e);
+                    notifier("Le signalement n'a pas pu être envoyé. Réessayez plus tard.", { type: 'erreur' });
+                }
+            });
+        }
+
+        async function envoyerSignalement(type, cibleId, ciblePseudo, motif, extra = {}) {
+            const moi = auth.currentUser;
+            if (!moi) throw new Error("non connecté");
+            await addDoc(collection(db, "signalements"), {
+                type,                                            // 'joueur' | 'message' | 'avis'
+                signaleurId: moi.uid,
+                signaleurPseudo: String(moi.displayName || '').slice(0, 40),
+                cibleId: String(cibleId),
+                ciblePseudo: String(ciblePseudo || '').slice(0, 40),
+                motif: String(motif).slice(0, 60),
+                contenu: String(extra.contenu || '').slice(0, 2000),
+                reference: String(extra.reference || '').slice(0, 300),   // chemin du message / de l'avis
+                plateforme: window.NOVALY_PLATEFORME || 'pc',
+                date: serverTimestamp()
+            });
+        }
+
+        window.signalerJoueur = function(cibleId, ciblePseudo) {
+            if (!auth.currentUser || !cibleId) return;
+            fenetreSignalement(`Signaler ${ciblePseudo || 'ce joueur'}`, motif => envoyerSignalement('joueur', cibleId, ciblePseudo, motif));
+        };
+
+        window.signalerMessage = function(messageId) {
+            const chatId = window.activeChatId, cibleId = window.currentFriendId;
+            if (!chatId || !cibleId) return;
+            const contenu = (window.messagesChat || {})[messageId] || '';
+            fenetreSignalement("Signaler ce message", motif => envoyerSignalement('message', cibleId, window.currentFriendPseudo, motif,
+                { contenu, reference: `chats/${chatId}/messages/${messageId}` }));
+        };
+
+        window.signalerAvis = function(gameId, auteurId, auteurPseudo, texte) {
+            if (!auth.currentUser || !auteurId) return;
+            fenetreSignalement("Signaler cet avis", motif => envoyerSignalement('avis', auteurId, auteurPseudo, motif,
+                { contenu: texte, reference: `games/${gameId}/avis/${auteurId}` }));
+        };
+
+        window.signalerChatOuvert = function() {
+            if (window.currentFriendId) window.signalerJoueur(window.currentFriendId, window.currentFriendPseudo);
+        };
+        window.bloquerChatOuvert = function() {
+            if (window.currentFriendId) window.bloquerJoueur(window.currentFriendId, window.currentFriendPseudo);
+        };
+
+        window.bloquerJoueur = async function(cibleId, ciblePseudo) {
+            const moi = auth.currentUser;
+            if (!moi || !cibleId || cibleId === moi.uid) return;
+            const ok = await window.confirmer(`${ciblePseudo || 'Ce joueur'} sera retiré de vos amis. Vous ne verrez plus ses messages, ses avis ni ses demandes d'ami.`,
+                { titre: `Bloquer ${ciblePseudo || 'ce joueur'} ?`, confirmer: 'Bloquer', danger: true });
+            if (!ok) return;
+            try {
+                await setDoc(privateDocRef(moi.uid), { bloques: arrayUnion(cibleId) }, { merge: true });
+                window.joueursBloques.add(cibleId);
+                // Plus d'amitié = plus de messages possibles (les règles Firestore exigent d'être amis)
+                await Promise.all([
+                    deleteDoc(doc(db, "users", moi.uid, "friends", cibleId)),
+                    deleteDoc(doc(db, "users", cibleId, "friends", moi.uid)),
+                    deleteDoc(doc(db, "friend_requests", `${cibleId}_${moi.uid}`)),
+                    deleteDoc(doc(db, "friend_requests", `${moi.uid}_${cibleId}`))
+                ].map(p => p.catch(() => {})));
+                if (window.currentFriendId === cibleId) {
+                    document.getElementById('chat-box').style.display = 'none';
+                    if (chatUnsubscribe) { chatUnsubscribe(); chatUnsubscribe = null; }
+                    window.activeChatId = null; window.currentFriendId = null;
+                }
+                notifier(`${ciblePseudo || 'Ce joueur'} est bloqué.`, { type: 'succes' });
+            } catch (e) {
+                console.error("Blocage :", e);
+                notifier("Impossible de bloquer ce joueur pour le moment.", { type: 'erreur' });
+            }
+        };
+
+        window.debloquerJoueur = async function(cibleId) {
+            const moi = auth.currentUser;
+            if (!moi || !cibleId) return;
+            await setDoc(privateDocRef(moi.uid), { bloques: arrayRemove(cibleId) }, { merge: true });
+            window.joueursBloques.delete(cibleId);
         };
 
         window.envoyerMessage = async function() {

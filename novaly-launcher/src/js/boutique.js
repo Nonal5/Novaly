@@ -325,13 +325,22 @@ window.envoyerCadeau = async function(gameId, moyen) {
 };
 
 // ---------- Avis & notes ----------
+// Appli mobile (App Store, règle 1.2) : on peut signaler un avis ou bloquer son auteur
+// (fonctions définies dans index.app.js du launcher ; rien ne s'affiche sur le site).
+const avisBloque = (uid) => !!(window.estBloque && window.estBloque(uid));
+function moderationAvis(gameId, a) {
+    if (!window.NOVALY_MOBILE || !window.signalerAvis || !moi || a.uid === moi.uid) return '';
+    return `<div class="avis-moderation" style="display:none;">
+        <span class="lien-signaler" onclick="signalerAvis(${jsArg(gameId)}, ${jsArg(a.uid)}, ${jsArg(a.pseudo || 'Joueur')}, ${jsArg(a.texte || '')})">Signaler</span>
+        <span class="lien-signaler" onclick="bloquerJoueur(${jsArg(a.uid)}, ${jsArg(a.pseudo || 'Joueur')})">Bloquer</span></div>`;
+}
 const etoiles = (n) => '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(n));
 
 async function chargerAvis(gameId) {
     const zone = document.getElementById('detail-avis');
     if (!zone) return;
     const snap = await getDocs(collection(db, "games", gameId, "avis")).catch(() => null);
-    const avis = snap ? snap.docs.map(d => ({ uid: d.id, ...d.data() })) : [];
+    const avis = (snap ? snap.docs.map(d => ({ uid: d.id, ...d.data() })) : []).filter(a => !avisBloque(a.uid));
     avis.sort((a, b) => (enMillis(b.date) || 0) - (enMillis(a.date) || 0));
     const moyenne = avis.length ? avis.reduce((s, a) => s + (a.note || 0), 0) / avis.length : 0;
     const monAvis = moi && avis.find(a => a.uid === moi.uid);
@@ -356,6 +365,7 @@ async function chargerAvis(gameId) {
                 <div><strong>${esc(a.pseudo || 'Joueur')}</strong> <span class="avis-etoiles-lecture">${etoiles(a.note || 0)}</span>
                 <span class="boutique-note">${enMillis(a.date) ? new Date(enMillis(a.date)).toLocaleDateString('fr-FR') : ''}</span></div>
                 ${a.texte ? `<p>${esc(a.texte)}</p>` : ''}
+                ${moderationAvis(gameId, a)}
             </div>`).join('') : `<p class="boutique-note">Aucun avis pour l'instant.</p>`}`;
 }
 
@@ -598,12 +608,13 @@ window.afficherCommunaute = async function() {
     try {
         const q = query(collectionGroup(db, "avis"), orderBy("date", "desc"), limit(15));
         const snap = await getDocs(q);
-        const items = await Promise.all(snap.docs.map(async d => ({ ...d.data(), jeu: await jeu(d.ref.parent.parent.id) })));
+        const items = await Promise.all(snap.docs.filter(d => !avisBloque(d.id)).map(async d => ({ ...d.data(), uid: d.id, jeu: await jeu(d.ref.parent.parent.id) })));
         zone.innerHTML = items.length ? items.filter(a => a.jeu).map(a => `
             <div class="avis-item" style="cursor:pointer;" onclick="afficherPageJeu(${jsArg(a.jeu.id)})">
                 <div><strong>${esc(a.pseudo || 'Joueur')}</strong> sur <strong>${esc(a.jeu.titre)}</strong>
                 <span class="avis-etoiles-lecture">${etoiles(a.note || 0)}</span></div>
                 ${a.texte ? `<p>${esc(a.texte)}</p>` : ''}
+                ${moderationAvis(a.jeu.id, a).replace('<div class="avis-moderation"', '<div class="avis-moderation" onclick="event.stopPropagation()"')}
             </div>`).join('') : `<p class="boutique-note">Aucun avis publié pour l'instant.</p>`;
     } catch (e) { zone.innerHTML = `<p class="boutique-note">Avis indisponibles pour le moment.</p>`; }
 };
